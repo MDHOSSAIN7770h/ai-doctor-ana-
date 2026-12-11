@@ -1,4 +1,4 @@
-{
+﻿{
   "name": "AI Doctor Ana — Natural Health & Report Guide",
   "short_name": "Doctor Ana",
   "description": "Natural food solutions, medical report verification, Bangla & British English audio, and external device storage.",
@@ -10,13 +10,13 @@
   "theme_color": "#1D4ED8",
   "icons": [
     {
-      "src": "./.user_uploaded/media_1797010342375_f81a3a17.jpg",
+      "src": "./doctor_ana.jpg",
       "sizes": "192x192",
       "type": "image/jpeg",
       "purpose": "any"
     },
     {
-      "src": "./.user_uploaded/media_1797010342375_f81a3a17.jpg",
+      "src": "./doctor_ana.jpg",
       "sizes": "512x512",
       "type": "image/jpeg",
       "purpose": "any"

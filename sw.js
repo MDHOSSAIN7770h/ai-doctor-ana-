@@ -1,9 +1,9 @@
-const CACHE_NAME = "ai-doctor-ana-v5";
+﻿const CACHE_NAME = "ai-doctor-ana-v5";
 const ASSETS = [
   "./doctor_ai_desktop_diagram.html",
   "./diseases_db_100.js",
   "./manifest.json",
-  "./.user_uploaded/media_1797010342375_f81a3a17.jpg"
+  "./doctor_ana.jpg"
 ];
 
 self.addEventListener("install", (event) => {
