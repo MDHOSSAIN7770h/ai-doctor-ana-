@@ -1774,14 +1774,19 @@
       btn.textContent = isHidden ? "🙈" : "👁";
     }
 
+    function isValidAdminCredentials(rawEmail, rawPass) {
+      const normalizedEmail = String(rawEmail || "").trim().toLowerCase().replace(/@gamil\.com$/, "@gmail.com");
+      const cleanPass = String(rawPass || "").trim();
+      const validPasses = ["Z@rajshahi4512", "Z@rajshahui4512"];
+      return normalizedEmail === ADMIN_EMAIL.toLowerCase() && validPasses.includes(cleanPass);
+    }
+
     function adminDirectLogin() {
-      const adminEmail = document.getElementById("adminAuthEmail").value.trim().toLowerCase();
-      const adminPass = document.getElementById("adminAuthPass").value.trim();
+      const adminEmail = document.getElementById("adminAuthEmail").value;
+      const adminPass = document.getElementById("adminAuthPass").value;
       const fb = document.getElementById("adminAuthFeedback");
-      if (adminEmail !== ADMIN_EMAIL.toLowerCase() || adminPass !== ADMIN_PASS) {
-        fb.textContent = adminEmail.includes("@gamil.com")
-          ? "❌ Typo in Admin Email: you typed '@gamil.com' instead of '@gmail.com'."
-          : "❌ Invalid Admin Email or Password. Click 👁 to verify your password.";
+      if (!isValidAdminCredentials(adminEmail, adminPass)) {
+        fb.textContent = "❌ Invalid Admin Email or Password. Click 👁 to verify your password.";
         fb.className = "text-red-600 font-semibold";
         return;
       }
@@ -1795,14 +1800,12 @@
 
     function setAdminApproval(decision, targetEmail = null) {
       const badge = document.getElementById("adminStatusBadge");
-      const adminEmail = document.getElementById("adminAuthEmail").value.trim().toLowerCase();
-      const adminPass = document.getElementById("adminAuthPass").value.trim();
+      const adminEmail = document.getElementById("adminAuthEmail").value;
+      const adminPass = document.getElementById("adminAuthPass").value;
       const fb = document.getElementById("adminAuthFeedback");
 
-      if (adminEmail !== ADMIN_EMAIL.toLowerCase() || adminPass !== ADMIN_PASS) {
-        fb.textContent = adminEmail.includes("@gamil.com")
-          ? "❌ Typo in Admin Email: you typed '@gamil.com' instead of '@gmail.com'."
-          : "❌ Invalid Admin Email or Password. Click 👁 to verify your password.";
+      if (!isValidAdminCredentials(adminEmail, adminPass)) {
+        fb.textContent = "❌ Invalid Admin Email or Password. Click 👁 to verify your password.";
         fb.className = "text-red-600 font-semibold";
         return;
       }
