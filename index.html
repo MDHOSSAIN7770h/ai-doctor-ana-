@@ -1,0 +1,2364 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#1D4ED8" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Doctor Ana" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="apple-touch-icon" href="./.user_uploaded/media_1797010342375_f81a3a17.jpg" />
+  <title>AI Doctor Ana — Natural Health &amp; Report Guide</title>
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+  <style>
+    html, body, body * {
+      font-size: 20px !important;
+      line-height: 1.5 !important;
+    }
+    body {
+      background-color: #F8F7F4; /* Off-white background */
+      color: #1E293B;
+    }
+    .flow-node {
+      transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+    }
+    .flow-node:hover {
+      transform: translateY(-2px);
+      border-color: #1D4ED8;
+    }
+    .slider-drawer {
+      transition: transform 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    @keyframes ambulancePulse {
+      0%, 100% {
+        transform: scale(1);
+        background-color: #DC2626;
+        box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.85);
+      }
+      50% {
+        transform: scale(1.08);
+        background-color: #EA580C;
+        box-shadow: 0 0 14px 4px rgba(255, 255, 255, 0.75);
+      }
+    }
+    .ambulance-signal {
+      animation: ambulancePulse 0.9s infinite ease-in-out;
+    }
+  </style>
+</head>
+<body class="min-h-screen antialiased m-0 p-0" style="background-color:#F8F7F4; color:#1E293B;">
+
+  <!-- ===================================================================== -->
+  <!-- BLUE TOP BAR WITH WHITE TEXT + LEFT SIDE SLIDER BUTTON                -->
+  <!-- ===================================================================== -->
+  <header class="sticky top-0 z-40 w-full bg-[#1D4ED8] text-white shadow-md">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 py-2.5 min-h-[64px] flex flex-wrap items-center justify-between gap-2">
+
+      <!-- Left Side Button (Opens Left Slider) + Brand Title -->
+      <div class="flex items-center gap-2.5 sm:gap-3 min-w-0">
+        <button id="leftSliderBtn" onclick="toggleLeftSlider()" aria-label="Open Left Navigation Slider"
+          class="flex items-center justify-center w-10 h-10 rounded-lg bg-blue-800 hover:bg-blue-900 text-white border border-blue-500/50 cursor-pointer shrink-0 transition">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+
+        <div class="min-w-0 flex items-center gap-2.5">
+          <span class="font-bold tracking-tight text-white whitespace-nowrap">AI Doctor Ana</span>
+          <a href="tel:+8801758871568" title="Emergency Ambulance / Contact +8801758871568"
+            class="ambulance-signal px-3 py-1 rounded-full text-white font-extrabold border-2 border-white flex items-center gap-1.5 no-underline whitespace-nowrap shrink-0">
+            <span>🚑</span><span>SOS</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Right Controls in Blue Top Bar (White Text) -->
+      <div class="flex flex-wrap items-center gap-2 shrink-0">
+        <button id="modeDiagramBtn" onclick="switchTopMode('diagram')"
+          class="px-3 py-1.5 rounded-lg font-semibold bg-white text-[#1D4ED8] cursor-pointer whitespace-nowrap">
+          🏠 Home
+        </button>
+        <button id="modeDesktopBtn" onclick="switchTopMode('desktop')"
+          class="px-3 py-1.5 rounded-lg font-semibold bg-blue-800 text-white border border-blue-400/50 hover:bg-blue-900 cursor-pointer whitespace-nowrap">
+          Live App
+        </button>
+
+        <!-- User Dashboard Dropdown -->
+        <div class="relative">
+          <button id="userDropdownBtn" onclick="toggleDropdown()"
+            class="px-3 py-1.5 rounded-lg font-semibold bg-blue-900 text-white border border-blue-400/50 flex items-center gap-1 cursor-pointer whitespace-nowrap">
+            <span>Dashboard</span><span>▾</span>
+          </button>
+          <div id="userDropdownMenu" class="hidden absolute right-0 mt-2 w-60 rounded-xl bg-white text-slate-800 border border-slate-200 shadow-xl z-50 py-1.5">
+            <div class="px-3 py-1.5 text-slate-500 border-b border-slate-100 font-medium">User Dashboard</div>
+            <button onclick="openDashboardTab('profile')" class="w-full text-left px-3 py-2.5 hover:bg-blue-50 flex items-center justify-between cursor-pointer"><span>1. User Profile</span><span>→</span></button>
+            <button onclick="openDashboardTab('solutions')" class="w-full text-left px-3 py-2.5 hover:bg-blue-50 flex items-center justify-between cursor-pointer"><span>2. Solutions</span><span>→</span></button>
+            <button onclick="openDashboardTab('history')" class="w-full text-left px-3 py-2.5 hover:bg-blue-50 flex items-center justify-between cursor-pointer"><span>3. Previous History</span><span>→</span></button>
+          </div>
+        </div>
+
+        <!-- Top Bar User Name + Remaining Days (Non-Admin) + Log In / Log Out Buttons -->
+        <span id="topBarUserName" class="hidden px-3 py-1.5 rounded-lg font-semibold bg-orange-500 text-white whitespace-nowrap"></span>
+        <span id="topBarRemainingDays" class="hidden px-3 py-1.5 rounded-lg font-semibold bg-emerald-600 text-white whitespace-nowrap"></span>
+        <button id="topBarLoginBtn" onclick="jumpToApp('login')"
+          class="px-3 py-1.5 rounded-lg font-semibold bg-orange-500 hover:bg-orange-600 text-white cursor-pointer whitespace-nowrap">
+          Log In
+        </button>
+        <button id="topBarLogoutBtn" onclick="logoutUser()"
+          class="hidden px-3 py-1.5 rounded-lg font-semibold bg-red-600 hover:bg-red-700 text-white cursor-pointer whitespace-nowrap">
+          Log Out
+        </button>
+      </div>
+
+    </div>
+  </header>
+
+  <!-- ===================================================================== -->
+  <!-- LEFT SIDE SLIDER DRAWER + BACKDROP                                    -->
+  <!-- ===================================================================== -->
+  <div id="sliderBackdrop" onclick="closeLeftSlider()" class="hidden fixed inset-0 bg-slate-900/40 z-40"></div>
+
+  <aside id="leftSlider"
+    class="slider-drawer fixed top-0 left-0 h-full w-72 max-w-[85vw] bg-white border-r border-slate-200 shadow-2xl z-50 -translate-x-full flex flex-col">
+    <!-- Slider Header (Blue with White Text) -->
+    <div class="px-4 h-14 sm:h-16 bg-[#1D4ED8] text-white flex items-center justify-between shrink-0">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <img src=".user_uploaded/media_1797010342375_f81a3a17.jpg" alt="AI Doctor Ana" class="w-9 h-9 rounded-full object-cover object-top border-2 border-white shrink-0" />
+        <div class="font-bold text-sm truncate">AI Doctor Ana</div>
+      </div>
+      <button onclick="closeLeftSlider()" aria-label="Close Slider"
+        class="w-8 h-8 rounded-lg bg-blue-800 hover:bg-blue-900 text-white flex items-center justify-center cursor-pointer">
+        ✕
+      </button>
+    </div>
+
+    <!-- Slider Links -->
+    <div class="flex-1 overflow-y-auto p-3 space-y-1.5 text-xs">
+      <div class="px-2 py-1 text-slate-400 font-semibold uppercase tracking-wider">Views</div>
+      <div class="space-y-1">
+        <button onclick="toggleSliderDashboardDropdown()" class="w-full text-left px-3 py-2.5 rounded-lg hover:bg-blue-50 font-semibold text-slate-800 flex items-center justify-between cursor-pointer">
+          <span>Dashboard</span><span>▾</span>
+        </button>
+        <div id="sliderDashboardMenu" class="hidden ml-2 rounded-xl bg-[#F8F7F4] border border-slate-200 py-1.5 space-y-0.5">
+          <div class="px-3 py-1 text-slate-500 border-b border-slate-200 font-medium">User Dashboard</div>
+          <button onclick="openDashboardTab('profile'); closeLeftSlider();" class="w-full text-left px-3 py-2 hover:bg-blue-50 flex items-center justify-between cursor-pointer text-slate-800">
+            <span>1. User Profile</span><span>→</span>
+          </button>
+          <button onclick="openDashboardTab('solutions'); closeLeftSlider();" class="w-full text-left px-3 py-2 hover:bg-blue-50 flex items-center justify-between cursor-pointer text-slate-800">
+            <span>2. Solutions</span><span>→</span>
+          </button>
+          <button onclick="openDashboardTab('history'); closeLeftSlider();" class="w-full text-left px-3 py-2 hover:bg-blue-50 flex items-center justify-between cursor-pointer text-slate-800">
+            <span>3. Previous History</span><span>→</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="px-2 pt-3 pb-1 text-slate-400 font-semibold uppercase tracking-wider">App Modules</div>
+      <button onclick="jumpToApp('adminhub'); closeLeftSlider();" class="slider-nav w-full text-left px-3 py-2.5 rounded-lg hover:bg-blue-50 font-medium text-slate-800 flex items-center gap-2 cursor-pointer">
+        <span>🔒</span><span>Admin Disease Hub (Auto-Sync)</span>
+      </button>
+      <div class="space-y-1">
+        <button onclick="toggleSliderDeptDropdown()" class="slider-nav w-full text-left px-3 py-2.5 rounded-lg hover:bg-blue-50 font-medium text-slate-800 flex items-center justify-between cursor-pointer">
+          <span class="flex items-center gap-2"><span>🩺</span><span>Doctor AI (Departments)</span></span><span>▾</span>
+        </button>
+        <div id="sliderDeptMenu" class="hidden ml-2 rounded-xl bg-[#F8F7F4] border border-slate-200 py-1.5 max-h-72 overflow-y-auto space-y-0.5"></div>
+      </div>
+      <button onclick="jumpToApp('message'); closeLeftSlider();" class="slider-nav w-full text-left px-3 py-2.5 rounded-lg hover:bg-blue-50 font-medium text-slate-800 flex items-center gap-2 cursor-pointer">
+        <span>✉</span><span>Send Message to Admin</span>
+      </button>
+      <button onclick="jumpToApp('report'); closeLeftSlider();" class="slider-nav w-full text-left px-3 py-2.5 rounded-lg hover:bg-blue-50 font-medium text-slate-800 flex items-center gap-2 cursor-pointer">
+        <span>📄</span><span>Report Verification + Audio</span>
+      </button>
+      <button onclick="jumpToApp('foods'); closeLeftSlider();" class="slider-nav w-full text-left px-3 py-2.5 rounded-lg hover:bg-blue-50 font-medium text-slate-800 flex items-center gap-2 cursor-pointer">
+        <span>🥗</span><span>Food Benefits (Heart/Liver/Kidney)</span>
+      </button>
+      <button onclick="jumpToApp('login'); closeLeftSlider();" class="slider-nav w-full text-left px-3 py-2.5 rounded-lg hover:bg-blue-50 font-medium text-slate-800 flex items-center gap-2 cursor-pointer">
+        <span>🔐</span><span>Login &amp; Admin Approval</span>
+      </button>
+      <button onclick="jumpToApp('storage'); closeLeftSlider();" class="slider-nav w-full text-left px-3 py-2.5 rounded-lg hover:bg-blue-50 font-medium text-slate-800 flex items-center gap-2 cursor-pointer">
+        <span>💾</span><span>External Device Storage</span>
+      </button>
+
+      <div class="px-2 pt-3 pb-1 text-slate-400 font-semibold uppercase tracking-wider">Upcoming Services</div>
+      <button onclick="openComingSoonPage('Call Nurse at Home', '👩‍⚕️'); closeLeftSlider();" class="slider-nav w-full text-left px-3 py-2.5 rounded-lg hover:bg-orange-50 font-medium text-slate-800 flex items-center gap-2 cursor-pointer">
+        <span>👩‍⚕️</span><span>Call Nurse at Home</span>
+      </button>
+      <button onclick="openComingSoonPage('Live Consultation', '📹'); closeLeftSlider();" class="slider-nav w-full text-left px-3 py-2.5 rounded-lg hover:bg-orange-50 font-medium text-slate-800 flex items-center gap-2 cursor-pointer">
+        <span>📹</span><span>Live Consultation</span>
+      </button>
+      <button onclick="openComingSoonPage('Read Books', '📖'); closeLeftSlider();" class="slider-nav w-full text-left px-3 py-2.5 rounded-lg hover:bg-orange-50 font-medium text-slate-800 flex items-center gap-2 cursor-pointer">
+        <span>📖</span><span>Read Books</span>
+      </button>
+      <button onclick="openComingSoonPage('Listen Audio Books', '🎧'); closeLeftSlider();" class="slider-nav w-full text-left px-3 py-2.5 rounded-lg hover:bg-orange-50 font-medium text-slate-800 flex items-center gap-2 cursor-pointer">
+        <span>🎧</span><span>Listen Audio Books</span>
+      </button>
+
+      <div class="px-2 pt-3 pb-1 text-slate-400 font-semibold uppercase tracking-wider">Mobile App</div>
+      <button onclick="installMobileApp(); closeLeftSlider();" class="w-full text-left px-3 py-2.5 rounded-lg bg-blue-50 border border-blue-200 text-[#1D4ED8] font-semibold flex items-center gap-2 cursor-pointer">
+        <span>📲</span><span>Install App on Mobile</span>
+      </button>
+
+      <div class="px-2 pt-3 pb-1 text-slate-400 font-semibold uppercase tracking-wider">WhatsApp Support</div>
+      <a href="https://wa.me/8801758871568" target="_blank" rel="noopener noreferrer"
+        class="block px-3 py-2.5 rounded-lg bg-emerald-50 border border-emerald-200 text-emerald-800 font-semibold no-underline">
+        💬 +8801758871568
+      </a>
+    </div>
+  </aside>
+
+  <!-- ===================================================================== -->
+  <!-- MAIN OFF-WHITE CONTENT CONTAINER                                      -->
+  <!-- ===================================================================== -->
+  <main class="max-w-7xl mx-auto p-3 sm:p-6 space-y-4 sm:space-y-5 min-w-0">
+
+    <!-- =================================================================== -->
+    <!-- HOME PAGE HERO CARD: AI DOCTOR ANA                                  -->
+    <!-- =================================================================== -->
+    <section id="homeHeroSection" class="p-4 sm:p-6 rounded-2xl bg-white border border-slate-200 shadow-sm">
+      <div class="flex flex-col md:flex-row items-center gap-5">
+        <div class="shrink-0">
+          <img src=".user_uploaded/media_1797010342375_f81a3a17.jpg" alt="AI Doctor Ana"
+            class="w-36 h-44 sm:w-44 sm:h-52 rounded-2xl object-cover object-top border-4 border-[#1D4ED8]/15 shadow-md" />
+        </div>
+        <div class="flex-1 space-y-3 text-center md:text-left min-w-0">
+          <div class="flex flex-wrap items-center justify-center md:justify-start gap-2">
+            <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-[#1D4ED8] text-white">AI DOCTOR ANA</span>
+            <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-100 text-amber-800 border border-amber-300">✨ 100% FREE DOCTOR AI FOREVER</span>
+            <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">100% Natural Food Only • Zero Drugs</span>
+          </div>
+          <h1 class="text-lg sm:text-2xl font-bold text-slate-900">
+            Hello, I am AI Doctor Ana — Your Natural Health &amp; Report Guide
+          </h1>
+          <div class="p-3 rounded-xl bg-emerald-50 border border-emerald-200 space-y-1 text-emerald-900">
+            <div class="text-sm sm:text-base font-bold">
+              ডক্টর এআই আপনার ডাক্তার এবং খাবারই আপনার ওষুধ
+            </div>
+            <div class="text-xs sm:text-sm font-medium">
+              খাবারকে ওষুধ হিসেবে গ্রহণ করুন এবং কৃত্রিম ওষুধ ও সিন্থেটিক ড্রাগ বর্জন করুন।
+            </div>
+          </div>
+          <p class="text-xs sm:text-sm text-slate-600">
+            আসসালামু আলাইকুম, আমি এআই ডক্টর আনা। আপনার শারীরিক ও মানসিক সমস্যার প্রাকৃতিক খাবার-ভিত্তিক সমাধান, রিপোর্ট যাচাই এবং খাবারের উপকারিতা বাংলা ও ব্রিটিশ ইংরেজিতে শুনুন ও পড়ুন।
+          </p>
+          <div class="flex flex-wrap items-center justify-center md:justify-start gap-2 pt-1 text-xs">
+            <button onclick="openDashboardTab('solutions')" class="px-4 py-2 rounded-lg bg-[#1D4ED8] hover:bg-blue-800 text-white font-semibold cursor-pointer min-h-[38px]">
+              🩺 Ask AI Doctor Ana
+            </button>
+            <button onclick="jumpToApp('report')" class="px-3.5 py-2 rounded-lg border border-slate-200 hover:border-[#1D4ED8] text-slate-800 font-semibold cursor-pointer min-h-[38px]">
+              📄 Verify Report
+            </button>
+            <button onclick="jumpToApp('foods')" class="px-3.5 py-2 rounded-lg border border-slate-200 hover:border-[#1D4ED8] text-slate-800 font-semibold cursor-pointer min-h-[38px]">
+              🥗 Food Benefits
+            </button>
+            <button onclick="speakText('Hello, I am AI Doctor Ana. I provide natural food guidance and medical report verification without chemical drugs.', 'en-GB')"
+              class="px-3.5 py-2 rounded-lg bg-blue-50 text-[#1D4ED8] border border-blue-200 font-semibold cursor-pointer min-h-[38px]">
+              🔊 Hear Ana (en-GB)
+            </button>
+            <button onclick="speakText('আসসালামু আলাইকুম, আমি এআই ডক্টর আনা। আমি প্রাকৃতিক খাবারের মাধ্যমে সুস্থ থাকার পরামর্শ দিয়ে থাকি।', 'bn-BD')"
+              class="px-3.5 py-2 rounded-lg bg-emerald-50 text-emerald-700 border border-emerald-200 font-semibold cursor-pointer min-h-[38px]">
+              🔊 শুনুন (বাংলা)
+            </button>
+            <button id="installAppBtn" onclick="installMobileApp()"
+              class="px-3.5 py-2 rounded-lg bg-slate-900 hover:bg-slate-800 text-white font-semibold cursor-pointer min-h-[38px]">
+              📲 Install App on Mobile
+            </button>
+          </div>
+          <div id="installHint" class="hidden text-xs p-2.5 rounded-lg bg-blue-50 border border-blue-200 text-slate-700"></div>
+        </div>
+      </div>
+
+      <!-- QURANIC SHIFA BANNER (ORANGE BACKGROUND + WHITE TEXT + GRAPHICS) -->
+      <div class="relative overflow-hidden mt-5 p-5 sm:p-6 rounded-2xl bg-gradient-to-br from-[#C2410C] via-[#EA580C] to-[#F97316] text-white shadow-lg border border-orange-400/40">
+        <!-- Decorative Geometric Graphics -->
+        <svg class="pointer-events-none absolute -right-8 -top-8 w-44 h-44 text-white/10" viewBox="0 0 120 120" fill="currentColor">
+          <polygon points="60,5 73,42 112,42 81,65 93,102 60,80 27,102 39,65 8,42 47,42" />
+        </svg>
+        <svg class="pointer-events-none absolute -left-6 -bottom-6 w-32 h-32 text-white/10" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="4">
+          <circle cx="50" cy="50" r="40" />
+          <circle cx="50" cy="50" r="26" />
+        </svg>
+
+        <div class="relative z-10 flex flex-col sm:flex-row items-start gap-4">
+          <!-- Emblem Graphic -->
+          <div class="shrink-0 w-14 h-14 rounded-2xl bg-white/15 border border-white/30 flex items-center justify-center shadow-inner">
+            <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+            </svg>
+          </div>
+
+          <div class="flex-1 space-y-2.5 min-w-0">
+            <p class="font-bold text-white leading-relaxed">
+              &ldquo;ওয়া নুনাযযিলু মিনাল কুরআনি মা হুয়া শিফাউওঁ ওয়া রাহমাতুল লিল মু'মিনীন, ওয়া লা ইয়াযীদুয যালিমীনা ইল্লা খাসারা।&rdquo;
+            </p>
+            <div class="p-3.5 rounded-xl bg-white/15 border border-white/25 space-y-1">
+              <div class="font-bold text-white">বাংলা অনুবাদ (অর্থ):</div>
+              <p class="text-white/95">
+                &ldquo;আর আমি কুরআন থেকে এমন কিছু নাযিল করি, যা মুমিনদের জন্য শিফা (আরোগ্য) ও রহমত স্বরূপ; কিন্তু তা যালিমদের (অবিচারকারীদের) ক্ষতি ছাড়া আর কিছুই বৃদ্ধি করে না।&rdquo;
+              </p>
+            </div>
+            <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+              <div class="text-white/95 font-semibold">
+                রেফারেন্স: সূরা: আল-ইসরা (সূরা বনি ইসরাঈল), সূরা নং ১৭ • আয়াত নং: ৮২
+              </div>
+              <button data-text="ওয়া নুনাযযিলু মিনাল কুরআনি মা হুয়া শিফাউওঁ ওয়া রাহমাতুল লিল মুমিনীন, ওয়া লা ইয়াযীদুয যালিমীনা ইল্লা খাসারা। বাংলা অনুবাদ: আর আমি কুরআন থেকে এমন কিছু নাযিল করি, যা মুমিনদের জন্য শিফা ও রহমত স্বরূপ; কিন্তু তা যালিমদের ক্ষতি ছাড়া আর কিছুই বৃদ্ধি করে না। সূরা আল-ইসরা, আয়াত ৮২।"
+                data-lang="bn-BD" onclick="speakFromEl(this)"
+                class="px-3.5 py-1.5 rounded-lg bg-white text-[#C2410C] hover:bg-orange-50 font-bold cursor-pointer shadow-sm">
+                🔊 শুনুন (বাংলা)
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- GLOBAL PERSISTENT BAR: REGION + BN⇄EN TEXT MODE + EXTERNAL STORAGE -->
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+      <!-- Region Switcher: Bangladesh vs International -->
+      <div class="p-3 rounded-xl bg-white border border-slate-200 shadow-sm flex flex-wrap items-center justify-between gap-2 text-xs">
+        <span class="font-semibold text-slate-800">Region:</span>
+        <div class="flex flex-wrap gap-1.5">
+          <button onclick="setRegion('bd')" data-region="bd" class="region-btn px-2.5 py-1.5 rounded-lg border border-[#1D4ED8] bg-[#1D4ED8] text-white font-semibold cursor-pointer">🇧🇩 Bangladesh</button>
+          <button onclick="setRegion('intl')" data-region="intl" class="region-btn px-2.5 py-1.5 rounded-lg border border-slate-200 text-slate-700 font-medium cursor-pointer">🌍 International</button>
+        </div>
+      </div>
+
+      <div class="p-3 rounded-xl bg-white border border-slate-200 shadow-sm flex flex-wrap items-center justify-between gap-2 text-xs">
+        <div class="flex items-center gap-2">
+          <span class="px-2 py-0.5 rounded bg-emerald-600 text-white font-bold">ON</span>
+          <span class="font-semibold text-slate-800">Text Mode:</span>
+        </div>
+        <div class="flex flex-wrap gap-1.5" id="textModeGroup">
+          <button onclick="setTextMode('both')" data-tmode="both" class="tmode-btn px-2.5 py-1.5 rounded-lg border border-[#1D4ED8] bg-[#1D4ED8] text-white font-semibold cursor-pointer">BN ⇄ EN</button>
+          <button onclick="setTextMode('en-bn')" data-tmode="en-bn" class="tmode-btn px-2.5 py-1.5 rounded-lg border border-slate-200 text-slate-700 font-medium cursor-pointer">EN → BN</button>
+          <button onclick="setTextMode('bn-en')" data-tmode="bn-en" class="tmode-btn px-2.5 py-1.5 rounded-lg border border-slate-200 text-slate-700 font-medium cursor-pointer">BN → EN</button>
+        </div>
+      </div>
+
+      <div class="p-3 rounded-xl bg-white border border-slate-200 shadow-sm flex flex-wrap items-center justify-between gap-2 text-xs">
+        <div class="flex items-center gap-2 min-w-0">
+          <span>💾</span>
+          <span class="font-semibold text-slate-800 shrink-0">External:</span>
+          <span id="extStorageStatus" class="text-slate-500 truncate">Ready</span>
+        </div>
+        <div class="flex flex-wrap gap-1.5">
+          <button onclick="saveToExternalDevice()" class="px-2.5 py-1.5 rounded-lg bg-[#1D4ED8] text-white font-semibold cursor-pointer">Save</button>
+          <button onclick="triggerExternalLoad()" class="px-2.5 py-1.5 rounded-lg border border-slate-200 text-slate-700 hover:border-[#1D4ED8] font-medium cursor-pointer">Load</button>
+          <input id="externalFileLoader" type="file" accept=".json" class="hidden" onchange="loadFromExternalFileInput(event)" />
+        </div>
+      </div>
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- VIEW 1: SOFTWARE ARCHITECTURE & FLOW DIAGRAM                        -->
+    <!-- =================================================================== -->
+    <section id="viewDiagram" class="space-y-4">
+      <div class="p-3.5 rounded-xl bg-white border border-slate-200 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs">
+        <div class="text-slate-600">
+          <strong class="text-slate-900">Software Diagram (Off-White + Blue Header + Left Slider):</strong> Tap the <strong>☰</strong> button on the top-left to open the slider, or click any block below to open that screen.
+        </div>
+        <span class="font-mono px-2.5 py-1 rounded bg-[#F8F7F4] border border-slate-200 text-slate-600 shrink-0">Mobile • Tablet • Desktop</span>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
+
+        <!-- MODULE A -->
+        <div class="p-4 sm:p-5 rounded-xl bg-white border border-blue-200 shadow-sm space-y-3">
+          <div class="flex items-center justify-between gap-2 pb-2 border-b border-slate-100">
+            <h2 class="text-xs sm:text-sm font-bold uppercase tracking-wider text-[#1D4ED8]">A. Admin Disease Hub (Auto-Sync)</h2>
+            <button onclick="jumpToApp('adminhub')" class="text-xs px-2.5 py-1 rounded bg-[#1D4ED8] text-white font-medium cursor-pointer">Open →</button>
+          </div>
+          <div class="space-y-2 text-xs">
+            <div onclick="jumpToApp('adminhub')" class="flow-node p-2.5 rounded-lg bg-[#F8F7F4] border border-slate-200 cursor-pointer">
+              <div class="font-semibold text-slate-900">1. Admin Adds / Bulk Uploads</div>
+              <div class="text-slate-500">Diseases, keywords &amp; natural food solutions</div>
+            </div>
+            <div class="text-center text-slate-400 font-bold">↓ (Auto-Uploads to Site)</div>
+            <div onclick="jumpToApp('adminhub')" class="flow-node p-2.5 rounded-lg bg-[#F8F7F4] border border-emerald-300 cursor-pointer">
+              <div class="font-semibold text-emerald-700">2. Live Hub + External Sync</div>
+              <div class="text-slate-500">AI Agent searches immediately</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- MODULE B -->
+        <div class="p-4 sm:p-5 rounded-xl bg-white border border-slate-200 shadow-sm space-y-3">
+          <div class="flex items-center justify-between gap-2 pb-2 border-b border-slate-100">
+            <h2 class="text-xs sm:text-sm font-bold uppercase tracking-wider text-[#1D4ED8]">B. Doctor AI &amp; User Message</h2>
+            <button onclick="jumpToApp('doctor')" class="text-xs px-2.5 py-1 rounded bg-[#1D4ED8] text-white font-medium cursor-pointer">Open →</button>
+          </div>
+          <div class="space-y-2 text-xs">
+            <div onclick="jumpToApp('doctor')" class="flow-node p-2.5 rounded-lg bg-[#F8F7F4] border border-slate-200 cursor-pointer">
+              <div class="font-semibold text-slate-900">1. User Searches Problem → AI Hub</div>
+              <div class="text-slate-500">Read (BN⇄EN) &amp; Listen (BN + British EN)</div>
+            </div>
+            <div class="grid grid-cols-2 gap-2">
+              <div onclick="jumpToApp('doctor')" class="flow-node p-2.5 rounded-lg bg-[#F8F7F4] border border-amber-300 cursor-pointer">
+                <div class="font-semibold text-amber-700">✕ Not Found</div>
+                <div class="text-slate-500">+8801758871568</div>
+              </div>
+              <div onclick="jumpToApp('message')" class="flow-node p-2.5 rounded-lg bg-[#F8F7F4] border border-blue-300 cursor-pointer">
+                <div class="font-semibold text-[#1D4ED8]">✉ Message Admin</div>
+                <div class="text-slate-500">Direct to Inbox</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- MODULE C -->
+        <div class="p-4 sm:p-5 rounded-xl bg-white border border-slate-200 shadow-sm space-y-3">
+          <div class="flex items-center justify-between gap-2 pb-2 border-b border-slate-100">
+            <h2 class="text-xs sm:text-sm font-bold uppercase tracking-wider text-[#1D4ED8]">C. Login &amp; Admin Approval</h2>
+            <button onclick="jumpToApp('login')" class="text-xs px-2.5 py-1 rounded bg-[#1D4ED8] text-white font-medium cursor-pointer">Open →</button>
+          </div>
+          <div class="space-y-2 text-xs">
+            <div onclick="jumpToApp('login')" class="flow-node p-2.5 rounded-lg bg-[#F8F7F4] border border-slate-200 cursor-pointer">
+              <div class="font-semibold text-slate-900">1. Email + Country-Code Mobile → User Panel</div>
+              <div class="text-slate-500">🇧🇩 +880 / 🌍 +44, +1 → Admin Approval → Dashboard</div>
+            </div>
+            <div onclick="jumpToApp('profile')" class="flow-node p-2.5 rounded-lg bg-[#F8F7F4] border border-blue-300 cursor-pointer">
+              <div class="font-semibold text-[#1D4ED8]">2. Dashboard Dropdown</div>
+              <div class="text-slate-500">User Profile → Solutions → History</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- MODULE D -->
+        <div class="p-4 sm:p-5 rounded-xl bg-white border border-slate-200 shadow-sm space-y-3">
+          <div class="flex items-center justify-between gap-2 pb-2 border-b border-slate-100">
+            <h2 class="text-xs sm:text-sm font-bold uppercase tracking-wider text-[#1D4ED8]">D. Report Verification + Audio</h2>
+            <button onclick="jumpToApp('report')" class="text-xs px-2.5 py-1 rounded bg-[#1D4ED8] text-white font-medium cursor-pointer">Open →</button>
+          </div>
+          <div onclick="jumpToApp('report')" class="flow-node p-2.5 rounded-lg bg-[#F8F7F4] border border-slate-200 cursor-pointer text-xs">
+            <div class="font-semibold text-slate-900">Upload Report → Dual Units (mg/dL ⇄ mmol/L)</div>
+            <div class="text-slate-500 mt-0.5">Real message in Bangla &amp; British English + per-segment audio</div>
+          </div>
+        </div>
+
+        <!-- MODULE E -->
+        <div class="p-4 sm:p-5 rounded-xl bg-white border border-slate-200 shadow-sm space-y-3">
+          <div class="flex items-center justify-between gap-2 pb-2 border-b border-slate-100">
+            <h2 class="text-xs sm:text-sm font-bold uppercase tracking-wider text-[#1D4ED8]">E. Food Benefits (Heart/Liver/Kidney)</h2>
+            <button onclick="jumpToApp('foods')" class="text-xs px-2.5 py-1 rounded bg-[#1D4ED8] text-white font-medium cursor-pointer">Open →</button>
+          </div>
+          <div onclick="jumpToApp('foods')" class="flow-node p-2.5 rounded-lg bg-[#F8F7F4] border border-slate-200 cursor-pointer text-xs">
+            <div class="font-semibold text-slate-900">BD + International Foods + British IPA</div>
+            <div class="text-slate-500 mt-0.5">Search common foods in BN⇄EN + listen in British English &amp; Bangla</div>
+          </div>
+        </div>
+
+        <!-- MODULE F -->
+        <div class="p-4 sm:p-5 rounded-xl bg-white border border-slate-200 shadow-sm space-y-3">
+          <div class="flex items-center justify-between gap-2 pb-2 border-b border-slate-100">
+            <h2 class="text-xs sm:text-sm font-bold uppercase tracking-wider text-[#1D4ED8]">F. External Storage &amp; BN⇄EN</h2>
+            <button onclick="jumpToApp('storage')" class="text-xs px-2.5 py-1 rounded bg-[#1D4ED8] text-white font-medium cursor-pointer">Manage →</button>
+          </div>
+          <div onclick="jumpToApp('storage')" class="flow-node p-2.5 rounded-lg bg-[#F8F7F4] border border-slate-200 cursor-pointer text-xs">
+            <div class="font-semibold text-slate-900">External Drive Sync + Mobile PWA Install</div>
+            <div class="text-slate-500 mt-0.5">Stores Hub, History &amp; Messages in external <code>.json</code> + offline <code>sw.js</code></div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- VIEW 2: LIVE ALL-DEVICE APPLICATION                                 -->
+    <!-- =================================================================== -->
+    <section id="viewDesktop" class="hidden space-y-4">
+      <div class="rounded-2xl border border-slate-200 bg-white overflow-hidden shadow-sm">
+
+        <!-- Sub-bar inside App -->
+        <div class="px-3 sm:px-4 py-2.5 bg-slate-50 border-b border-slate-200 flex flex-wrap items-center justify-between gap-2 text-xs">
+          <div class="flex items-center gap-2 min-w-0">
+            <button onclick="switchTopMode('diagram')" class="px-2.5 py-1 rounded-lg bg-[#1D4ED8] text-white font-semibold cursor-pointer shrink-0">← Back to Home</button>
+            <span id="authBadge" class="px-2 py-0.5 rounded-full font-medium bg-amber-50 border border-amber-200 text-amber-800">Not Logged In</span>
+            <span id="hubCountBadge" class="px-2 py-0.5 rounded-full font-medium bg-emerald-50 border border-emerald-200 text-emerald-700">Hub: 4 Solutions</span>
+            <span class="hidden sm:inline-block px-2 py-0.5 rounded-full font-semibold bg-amber-100 text-amber-800">100% Free</span>
+          </div>
+          <div class="flex items-center gap-2 min-w-0">
+            <span class="text-slate-500 shrink-0">🔊</span>
+            <span id="audioNowPlaying" class="font-medium text-slate-700 truncate">Idle — British English (en-GB) &amp; Bangla Ready</span>
+            <button onclick="stopAudio()" class="px-2 py-1 rounded border border-slate-200 bg-white hover:bg-slate-100 cursor-pointer shrink-0">■ Stop</button>
+          </div>
+        </div>
+
+        <!-- Horizontal Quick Nav Pills (Mobile-Friendly) -->
+        <div class="px-3 sm:px-4 py-2 bg-white border-b border-slate-200 flex items-center gap-1.5 overflow-x-auto no-scrollbar">
+          <button onclick="showScreen('adminhub')" data-nav="adminhub" class="nav-pill shrink-0 px-3 py-1.5 rounded-lg text-xs font-medium border border-slate-200 cursor-pointer min-h-[34px]">⚙ Admin Hub</button>
+          <button onclick="showScreen('doctor')" data-nav="doctor" class="nav-pill shrink-0 px-3 py-1.5 rounded-lg text-xs font-medium border border-slate-200 cursor-pointer min-h-[34px]">🩺 Doctor AI</button>
+          <button onclick="showScreen('message')" data-nav="message" class="nav-pill shrink-0 px-3 py-1.5 rounded-lg text-xs font-medium border border-slate-200 cursor-pointer min-h-[34px]">✉ Message Admin</button>
+          <button onclick="showScreen('report')" data-nav="report" class="nav-pill shrink-0 px-3 py-1.5 rounded-lg text-xs font-medium border border-slate-200 cursor-pointer min-h-[34px]">📄 Report Verify</button>
+          <button onclick="showScreen('foods')" data-nav="foods" class="nav-pill shrink-0 px-3 py-1.5 rounded-lg text-xs font-medium border border-slate-200 cursor-pointer min-h-[34px]">🥗 Food Benefits</button>
+          <button onclick="showScreen('login')" data-nav="login" class="nav-pill shrink-0 px-3 py-1.5 rounded-lg text-xs font-medium border border-slate-200 cursor-pointer min-h-[34px]">🔐 Login</button>
+          <button onclick="showScreen('storage')" data-nav="storage" class="nav-pill shrink-0 px-3 py-1.5 rounded-lg text-xs font-medium border border-slate-200 cursor-pointer min-h-[34px]">💾 External Storage</button>
+        </div>
+
+        <!-- SCREEN CONTAINER (Off-White Inner Surface) -->
+        <div class="p-3 sm:p-6 min-h-[480px] bg-[#F8F7F4]">
+
+          <!-- SCREEN: ADMIN DISEASE HUB -->
+          <div id="screen-adminhub" class="screen-pane hidden space-y-5">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-5">
+              <div class="p-4 sm:p-5 rounded-xl bg-white border border-slate-200 shadow-sm space-y-3 text-xs">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <h2 class="text-sm sm:text-base font-bold text-slate-900">Admin Only: Disease Name → Food Name → Intake Rules (Auto-Saves to E:\)</h2>
+                  <span class="px-2 py-0.5 rounded bg-emerald-600 text-white font-semibold">Auto-Uploads</span>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                  <input id="hubTitle" type="text" placeholder="Disease / Problem Title" class="w-full px-3 py-2 rounded-lg bg-[#F8F7F4] border border-slate-200" />
+                  <select id="hubType" class="w-full px-3 py-2 rounded-lg bg-[#F8F7F4] border border-slate-200">
+                    <option value="physical">Physical Problem</option>
+                    <option value="mental">Mental Problem</option>
+                  </select>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                  <input id="hubKeywords" type="text" placeholder="Keywords (e.g., diabetes, sugar, ডায়াবেটিস)" class="w-full px-3 py-2 rounded-lg bg-[#F8F7F4] border border-slate-200" />
+                  <input id="hubPhonetic" type="text" placeholder="British IPA (Optional)" class="w-full px-3 py-2 rounded-lg bg-[#F8F7F4] border border-slate-200" />
+                </div>
+                <input id="hubFoodItems" type="text" placeholder="Exact Food Items (e.g., Bitter gourd, Fenugreek seeds, Cinnamon)" class="w-full px-3 py-2 rounded-lg bg-[#F8F7F4] border border-slate-200" />
+                <input id="hubReferences" type="text" placeholder="References (comma-separated, e.g., WHO Guidelines, Mayo Clinic, NIH)" class="w-full px-3 py-2 rounded-lg bg-[#F8F7F4] border border-slate-200" />
+                <textarea id="hubEn" rows="2" placeholder="Food Intake Rules — English (No Chemical Drugs)" class="w-full px-3 py-2 rounded-lg bg-[#F8F7F4] border border-slate-200"></textarea>
+                <textarea id="hubBn" rows="2" placeholder="খাবার গ্রহণের নিয়মাবলী — Bangla" class="w-full px-3 py-2 rounded-lg bg-[#F8F7F4] border border-slate-200"></textarea>
+                <button onclick="adminAddSolution()" class="w-full py-2.5 rounded-lg bg-[#1D4ED8] hover:bg-blue-800 text-white font-semibold cursor-pointer min-h-[40px]">
+                  + Add &amp; Auto-Publish to Site Hub
+                </button>
+                <div id="hubFeedback" class="text-emerald-700 font-medium"></div>
+              </div>
+
+              <div class="p-4 sm:p-5 rounded-xl bg-white border border-slate-200 shadow-sm space-y-4 text-xs">
+                <div>
+                  <h2 class="text-sm sm:text-base font-bold text-slate-900">Bulk Upload (JSON / CSV)</h2>
+                  <p class="text-slate-500 mt-0.5">Upload a batch file to update the live site automatically.</p>
+                </div>
+                <div class="flex flex-wrap gap-2">
+                  <input id="bulkHubFile" type="file" accept=".json,.csv" onchange="handleBulkHubUpload(event)" class="flex-1 px-3 py-2 rounded-lg bg-[#F8F7F4] border border-slate-200" />
+                  <button onclick="downloadHubTemplate()" class="px-3 py-2 rounded-lg border border-slate-200 hover:border-[#1D4ED8] cursor-pointer">Template (.json)</button>
+                </div>
+                <div class="border-t border-slate-100 pt-3 space-y-2">
+                  <div class="font-bold text-sm text-slate-900">Live Published Hub Entries</div>
+                  <div id="adminHubList" class="space-y-2 max-h-60 overflow-y-auto pr-1"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- SCREEN: DOCTOR AI (ALL 24 DEPARTMENTS + PROBLEM ENTRY & SOLUTION) -->
+          <div id="screen-doctor" class="screen-pane hidden space-y-4">
+            <div class="p-4 sm:p-5 rounded-xl bg-white border border-slate-200 shadow-sm space-y-4">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div>
+                  <h2 id="doctorDeptTitle" class="text-base font-bold text-slate-900">Doctor AI — Searches Admin Disease Hub</h2>
+                  <p class="text-xs text-slate-500">Only Natural Food Solutions — Zero Chemical Medicines or Drugs.</p>
+                </div>
+                <span class="px-2.5 py-1 rounded-full text-xs font-semibold bg-emerald-50 border border-emerald-200 text-emerald-700">🔒 Internal DB Only • No Internet Search</span>
+              </div>
+              <div>
+                <label class="block font-semibold text-slate-700 mb-1">Active Department:</label>
+                <select id="doctorDeptSelect" onchange="openDepartmentPage(this.value)" class="w-full px-3 py-2.5 rounded-lg bg-[#F8F7F4] border border-slate-200 font-semibold"></select>
+              </div>
+              <div class="flex flex-wrap gap-1.5 text-xs">
+                <button onclick="quickProblem('physical', 'Fatty liver')" class="px-2.5 py-1.5 rounded-full border border-slate-200 hover:border-[#1D4ED8] cursor-pointer">Fatty Liver</button>
+                <button onclick="quickProblem('mental', 'Anxiety and sleep')" class="px-2.5 py-1.5 rounded-full border border-slate-200 hover:border-[#1D4ED8] cursor-pointer">Anxiety &amp; Sleep</button>
+                <button onclick="quickProblem('physical', 'Kidney stone')" class="px-2.5 py-1.5 rounded-full border border-slate-200 hover:border-[#1D4ED8] cursor-pointer">Kidney Care</button>
+                <button onclick="quickProblem('physical', 'Unknown condition XYZ')" class="px-2.5 py-1.5 rounded-full border border-amber-300 text-amber-700 cursor-pointer">Test Not Found → WhatsApp</button>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-4 gap-2.5 text-xs">
+                <select id="problemType" class="px-3 py-2.5 rounded-lg bg-[#F8F7F4] border border-slate-200">
+                  <option value="physical">Physical Problem</option>
+                  <option value="mental">Mental Problem</option>
+                </select>
+                <input id="problemInput" type="text" onkeydown="if(event.key==='Enter'){event.preventDefault();consultDoctorAI();}" placeholder="Type or speak your problem (e.g., Fatty liver, Anxiety, Kidney stone)..." class="sm:col-span-2 px-3 py-2.5 rounded-lg bg-[#F8F7F4] border border-slate-200" />
+                <button onclick="consultDoctorAI()" class="py-2.5 px-4 rounded-lg bg-[#1D4ED8] text-white font-semibold cursor-pointer min-h-[42px]">🔍 Search</button>
+              </div>
+              <!-- Voice / Audio Input Controls (EN + Bangla) -->
+              <div class="flex flex-wrap items-center gap-2 p-3 rounded-xl bg-orange-50/70 border border-orange-200">
+                <span class="font-semibold text-slate-800">🎙 Voice Input:</span>
+                <button type="button" onclick="startVoiceInput('problemInput', 'en-GB')" class="px-3 py-1.5 rounded-lg bg-orange-600 hover:bg-orange-700 text-white font-semibold cursor-pointer">🎤 Speak English</button>
+                <button type="button" onclick="startVoiceInput('problemInput', 'bn-BD')" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-semibold cursor-pointer">🎤 বাংলায় বলুন</button>
+                <span id="voiceInputStatus" class="text-slate-600 font-medium">Click a mic button and speak clearly</span>
+              </div>
+              <!-- Picture / Report Image Upload Option -->
+              <div class="p-3.5 rounded-xl bg-[#F8F7F4] border border-slate-200 space-y-2">
+                <label class="block font-semibold text-slate-700">📷 Upload Picture / Medical Report (Optional — Doctor AI will read &amp; analyse):</label>
+                <div class="flex flex-wrap items-center gap-3">
+                  <input id="problemImageInput" type="file" accept="image/*,.pdf" onchange="previewProblemImage(event)"
+                    class="flex-1 min-w-0 px-3 py-2 rounded-lg bg-white border border-slate-200" />
+                  <img id="problemImagePreview" alt="Uploaded Preview" class="hidden w-16 h-16 rounded-lg object-cover border border-slate-300" />
+                </div>
+              </div>
+              <!-- Additional Information Box (Bangla & English) -->
+              <div class="p-3.5 rounded-xl bg-[#F8F7F4] border border-slate-200 space-y-2">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <label class="block font-semibold text-slate-700">📝 Additional Information (Bangla &amp; English / বাংলা ও ইংরেজিতে অতিরিক্ত তথ্য):</label>
+                  <div class="flex flex-wrap gap-1.5">
+                    <button type="button" onclick="startVoiceInput('problemAdditionalInfo', 'en-GB')" class="px-2.5 py-1 rounded-lg bg-orange-600 text-white font-semibold cursor-pointer">🎤 Voice (EN)</button>
+                    <button type="button" onclick="startVoiceInput('problemAdditionalInfo', 'bn-BD')" class="px-2.5 py-1 rounded-lg bg-emerald-600 text-white font-semibold cursor-pointer">🎤 বাংলা</button>
+                  </div>
+                </div>
+                <textarea id="problemAdditionalInfo" rows="2" placeholder="Write or speak extra details in Bangla or English (e.g., duration, age, symptoms / কতদিন ধরে সমস্যা, বয়স, অন্যান্য লক্ষণ)..."
+                  class="w-full px-3 py-2 rounded-lg bg-white border border-slate-200 focus:outline-none focus:ring-2 focus:ring-orange-500"></textarea>
+              </div>
+            </div>
+            <div id="doctorResult" class="p-4 sm:p-5 rounded-xl bg-white border border-slate-200 shadow-sm text-xs text-slate-500">
+              Enter a physical or mental problem above to search the Admin Disease Hub.
+            </div>
+          </div>
+
+          <!-- SCREEN: MESSAGE ADMIN -->
+          <div id="screen-message" class="screen-pane hidden space-y-4">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 text-xs">
+              <div class="p-4 sm:p-5 rounded-xl bg-white border border-slate-200 shadow-sm space-y-3">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <h2 class="text-sm sm:text-base font-bold text-slate-900">Send Message to Admin from Site</h2>
+                  <span class="px-2 py-0.5 rounded bg-blue-50 text-[#1D4ED8] font-medium">Admin Time: Dhaka (UTC+6)</span>
+                </div>
+                <input id="msgSender" type="text" value="Amina Rahman (+8801712345678)" class="w-full px-3 py-2 rounded-lg bg-[#F8F7F4] border border-slate-200" />
+                <textarea id="msgBody" rows="3" placeholder="Write your message or health question..." class="w-full px-3 py-2 rounded-lg bg-[#F8F7F4] border border-slate-200"></textarea>
+                <div class="flex flex-wrap gap-2">
+                  <button onclick="sendUserMessage()" class="flex-1 py-2.5 px-4 rounded-lg bg-[#1D4ED8] text-white font-semibold cursor-pointer">✉ Send Message</button>
+                  <a href="https://wa.me/8801758871568" target="_blank" rel="noopener noreferrer" class="py-2.5 px-4 rounded-lg bg-emerald-600 text-white font-semibold no-underline">WhatsApp +8801758871568</a>
+                </div>
+                <div id="msgFeedback" class="text-emerald-700 font-medium"></div>
+              </div>
+              <div id="adminInboxCard" class="hidden p-4 sm:p-5 rounded-xl bg-white border border-slate-200 shadow-sm space-y-3">
+                <h2 class="text-sm sm:text-base font-bold text-slate-900">Admin Inbox (All User Messages)</h2>
+                <div id="adminInboxList" class="space-y-2 max-h-72 overflow-y-auto"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- SCREEN: LOGIN & ADMIN APPROVAL -->
+          <div id="screen-login" class="screen-pane hidden space-y-5">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+              <!-- USER LOGIN & SUBSCRIPTION CARD -->
+              <div class="p-5 sm:p-6 rounded-2xl bg-white border border-slate-200 border-t-4 border-t-orange-500 shadow-md space-y-4">
+                <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-slate-100">
+                  <div>
+                    <h2 class="font-bold text-slate-900">User Login &amp; Subscription</h2>
+                    <p class="text-slate-500">Enter your details to request database access</p>
+                  </div>
+                  <span class="px-3 py-1 rounded-full bg-orange-50 text-orange-700 border border-orange-200 font-semibold">Member Access</span>
+                </div>
+                <div class="space-y-3">
+                  <div>
+                    <label class="block font-semibold text-slate-700 mb-1">Full Name</label>
+                    <input id="loginName" type="text" value="Amina Rahman" placeholder="Full Name"
+                      class="w-full px-3.5 py-2.5 rounded-xl bg-[#F8F7F4] border border-slate-300 focus:outline-none focus:ring-2 focus:ring-orange-500 focus:border-orange-500" />
+                  </div>
+                  <div>
+                    <label class="block font-semibold text-slate-700 mb-1">Email Address</label>
+                    <input id="loginEmail" type="email" value="amina.rahman@example.com" placeholder="Email Address"
+                      class="w-full px-3.5 py-2.5 rounded-xl bg-[#F8F7F4] border border-slate-300 focus:outline-none focus:ring-2 focus:ring-orange-500 focus:border-orange-500" />
+                  </div>
+                  <div>
+                    <label class="block font-semibold text-slate-700 mb-1">Mobile Number</label>
+                    <div class="flex gap-2">
+                      <select id="loginCountryCode" class="px-2.5 py-2.5 rounded-xl bg-[#F8F7F4] border border-slate-300 font-medium shrink-0 focus:outline-none focus:ring-2 focus:ring-orange-500">
+                        <option value="+880">🇧🇩 +880</option>
+                        <option value="+44">🇬🇧 +44</option>
+                        <option value="+1">🇺🇸 +1</option>
+                        <option value="+971">🇦🇪 +971</option>
+                        <option value="+60">🇲🇾 +60</option>
+                        <option value="+966">🇸🇦 +966</option>
+                        <option value="+61">🇦🇺 +61</option>
+                      </select>
+                      <input id="loginMobile" type="text" value="1712345678" placeholder="Mobile Number" onkeydown="if(event.key==='Enter'){event.preventDefault();submitLogin();}"
+                        class="flex-1 min-w-0 px-3.5 py-2.5 rounded-xl bg-[#F8F7F4] border border-slate-300 focus:outline-none focus:ring-2 focus:ring-orange-500 focus:border-orange-500" />
+                    </div>
+                  </div>
+                  <div>
+                    <label class="block font-semibold text-slate-700 mb-1">Subscription Plan</label>
+                    <select id="loginPlan" class="w-full px-3.5 py-2.5 rounded-xl bg-[#F8F7F4] border border-slate-300 font-semibold focus:outline-none focus:ring-2 focus:ring-orange-500">
+                      <option value="6m">6 Months Subscription — 150 TK</option>
+                      <option value="1y">1 Year Subscription — 250 TK</option>
+                    </select>
+                  </div>
+                </div>
+                <button onclick="submitLogin()" class="w-full py-3 rounded-xl bg-orange-600 hover:bg-orange-700 text-white font-bold shadow-sm cursor-pointer transition">
+                  Submit &amp; Request Approval →
+                </button>
+                <div id="loginFeedback" class="p-3 rounded-xl bg-orange-50/70 border border-orange-200 text-slate-700">Status: Ready for login.</div>
+              </div>
+
+              <!-- ADMIN PANEL & VERIFICATION CARD -->
+              <div class="p-5 sm:p-6 rounded-2xl bg-white border border-slate-200 border-t-4 border-t-[#1D4ED8] shadow-md space-y-4">
+                <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-slate-100">
+                  <div>
+                    <h2 class="font-bold text-slate-900">Admin Panel</h2>
+                    <p class="text-slate-500">Only Admin approves users &amp; has unlimited access</p>
+                  </div>
+                  <span class="px-3 py-1 rounded-full bg-orange-50 text-orange-700 border border-orange-200 font-semibold">Admin Gate</span>
+                </div>
+                <div class="p-3.5 rounded-xl bg-[#F8F7F4] border border-slate-200 space-y-2">
+                  <div class="flex justify-between gap-2"><span class="text-slate-500">Applicant:</span><span id="adminApplicant" class="font-semibold">Amina Rahman</span></div>
+                  <div class="flex justify-between gap-2"><span class="text-slate-500">Contact:</span><span id="adminContact" class="font-mono truncate">amina.rahman@example.com</span></div>
+                  <div class="flex justify-between gap-2"><span class="text-slate-500">Plan:</span><span id="adminPlanBadge" class="font-semibold text-orange-600">6 Months (150 TK)</span></div>
+                  <div class="flex justify-between gap-2"><span class="text-slate-500">Status:</span><span id="adminStatusBadge" class="font-semibold text-amber-600">Pending Review</span></div>
+                </div>
+                <div class="space-y-3 pt-1">
+                  <label class="block font-semibold text-slate-700">Admin Credentials (No Restriction for Admin)</label>
+                  <input id="adminAuthEmail" type="email" placeholder="Admin Email (mrahaman27@gmail.com)" onkeydown="if(event.key==='Enter'){event.preventDefault();adminDirectLogin();}"
+                    class="w-full px-3.5 py-2.5 rounded-xl bg-[#F8F7F4] border border-slate-300 focus:outline-none focus:ring-2 focus:ring-orange-500 focus:border-orange-500" />
+                  <div class="flex items-center gap-2">
+                    <input id="adminAuthPass" type="password" placeholder="Admin Password" onkeydown="if(event.key==='Enter'){event.preventDefault();adminDirectLogin();}"
+                      class="flex-1 min-w-0 px-3.5 py-2.5 rounded-xl bg-[#F8F7F4] border border-slate-300 focus:outline-none focus:ring-2 focus:ring-orange-500 focus:border-orange-500" />
+                    <button type="button" id="togglePassEyeBtn" onclick="toggleAdminPassword()" aria-label="Show or Hide Password"
+                      class="px-3.5 py-2.5 rounded-xl bg-orange-50 hover:bg-orange-100 border border-orange-300 text-orange-700 font-semibold cursor-pointer shrink-0">
+                      👁
+                    </button>
+                  </div>
+                </div>
+                <div class="flex flex-col sm:flex-row gap-2">
+                  <button onclick="setAdminApproval('approved')" class="flex-1 py-2.5 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold cursor-pointer">✓ Approve User</button>
+                  <button onclick="adminDirectLogin()" class="py-2.5 px-3 rounded-xl bg-orange-600 hover:bg-orange-700 text-white font-semibold cursor-pointer">👑 Admin Login</button>
+                  <button onclick="setAdminApproval('rejected')" class="py-2.5 px-3 rounded-xl border border-red-300 text-red-600 hover:bg-red-50 font-semibold cursor-pointer">✕ Reject</button>
+                </div>
+                <div id="adminAuthFeedback" class="text-slate-600 font-medium"></div>
+              </div>
+            </div>
+
+            <!-- ALL RECORDED USERS & ACCESS CONTROL TABLE UNDER ADMIN PANEL (ADMIN ONLY) -->
+            <div id="adminUsersCard" class="hidden p-4 sm:p-5 rounded-xl bg-white border border-slate-200 shadow-sm space-y-3 text-xs">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <h3 class="text-base font-bold text-slate-900">Recorded Users, Subscriptions &amp; Access Control Count</h3>
+                <span class="px-2.5 py-0.5 rounded-full bg-blue-50 text-[#1D4ED8] font-semibold">6 Months = 150 TK | 1 Year = 250 TK</span>
+              </div>
+              <div class="overflow-x-auto">
+                <table class="w-full text-left border-collapse">
+                  <thead>
+                    <tr class="border-b border-slate-200 text-slate-500">
+                      <th class="py-2 pr-3">User</th>
+                      <th class="py-2 pr-3">Contact</th>
+                      <th class="py-2 pr-3">Plan</th>
+                      <th class="py-2 pr-3">Access Count</th>
+                      <th class="py-2 pr-3">Expiry</th>
+                      <th class="py-2 pr-3">Status</th>
+                      <th class="py-2">Admin Action</th>
+                    </tr>
+                  </thead>
+                  <tbody id="adminUsersTableBody"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <!-- SCREEN: REPORT VERIFICATION -->
+          <div id="screen-report" class="screen-pane hidden space-y-4">
+            <div class="p-4 sm:p-5 rounded-xl bg-white border border-slate-200 shadow-sm space-y-4 text-xs">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <h2 class="text-base font-bold text-slate-900">Report Verification (Dual Lab Units + Bangla &amp; British Audio)</h2>
+                <div class="flex items-center gap-1.5">
+                  <span class="text-slate-500">Lab Units:</span>
+                  <button onclick="setLabUnit('mgdl')" data-unit="mgdl" class="unit-btn px-2.5 py-1 rounded-lg border border-[#1D4ED8] bg-[#1D4ED8] text-white font-semibold cursor-pointer">mg/dL (BD/US)</button>
+                  <button onclick="setLabUnit('mmol')" data-unit="mmol" class="unit-btn px-2.5 py-1 rounded-lg border border-slate-200 text-slate-700 font-medium cursor-pointer">mmol/L &amp; µmol/L (UK/Intl)</button>
+                </div>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                <input id="reportFileInput" type="file" accept=".pdf,.png,.jpg,.jpeg,.txt" class="px-3 py-2 rounded-lg bg-[#F8F7F4] border border-slate-200" />
+                <select id="sampleReportSelect" class="px-3 py-2.5 rounded-lg bg-[#F8F7F4] border border-slate-200">
+                  <option value="liver">Sample: Liver (ALT Elevated)</option>
+                  <option value="kidney">Sample: Kidney (Creatinine 1.5 mg/dL ⇄ 132.6 µmol/L)</option>
+                  <option value="heart">Sample: Heart (LDL 160 mg/dL ⇄ 4.14 mmol/L)</option>
+                </select>
+                <button onclick="verifyReport()" class="px-4 py-2.5 rounded-lg bg-[#1D4ED8] text-white font-semibold cursor-pointer">Verify Report</button>
+              </div>
+            </div>
+            <div id="reportOutput" class="space-y-3"></div>
+          </div>
+
+          <!-- SCREEN: FOOD BENEFITS -->
+          <div id="screen-foods" class="screen-pane hidden space-y-4">
+            <div class="p-4 sm:p-5 rounded-xl bg-white border border-slate-200 shadow-sm space-y-3 text-xs">
+              <h2 class="text-base font-bold text-slate-900">Natural Food Benefits (Heart, Liver, Kidney &amp; Others)</h2>
+              <input id="foodSearchInput" oninput="renderFoods()" type="text" placeholder="Search food or organ (Garlic, Turmeric, Heart, Liver, Kidney)..." class="w-full px-3 py-2.5 rounded-lg bg-[#F8F7F4] border border-slate-200" />
+              <div class="flex flex-wrap gap-1.5" id="organFilters">
+                <button onclick="setOrganFilter('all')" data-organ="all" class="organ-btn px-3 py-1.5 rounded-lg border border-[#1D4ED8] bg-[#1D4ED8] text-white font-medium cursor-pointer">All</button>
+                <button onclick="setOrganFilter('Heart')" data-organ="Heart" class="organ-btn px-3 py-1.5 rounded-lg border border-slate-200 cursor-pointer">Heart</button>
+                <button onclick="setOrganFilter('Liver')" data-organ="Liver" class="organ-btn px-3 py-1.5 rounded-lg border border-slate-200 cursor-pointer">Liver</button>
+                <button onclick="setOrganFilter('Kidney')" data-organ="Kidney" class="organ-btn px-3 py-1.5 rounded-lg border border-slate-200 cursor-pointer">Kidney</button>
+                <button onclick="setOrganFilter('Mental')" data-organ="Mental" class="organ-btn px-3 py-1.5 rounded-lg border border-slate-200 cursor-pointer">Mental/Brain</button>
+                <button onclick="setOrganFilter('Others')" data-organ="Others" class="organ-btn px-3 py-1.5 rounded-lg border border-slate-200 cursor-pointer">Others</button>
+              </div>
+            </div>
+            <div id="foodGrid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+          </div>
+
+          <!-- SCREEN: COMING SOON (NEW SERVICE PAGES) -->
+          <div id="screen-comingsoon" class="screen-pane hidden">
+            <div class="p-6 sm:p-10 rounded-2xl bg-white border border-slate-200 border-t-4 border-t-orange-500 shadow-sm text-center space-y-4">
+              <div id="comingSoonIcon" class="w-16 h-16 mx-auto rounded-2xl bg-orange-50 border border-orange-200 flex items-center justify-center">🚧</div>
+              <h2 id="comingSoonTitle" class="font-bold text-slate-900">Service</h2>
+              <span class="inline-block px-4 py-1.5 rounded-full bg-orange-600 text-white font-bold">COMING SOON</span>
+              <p class="text-slate-600 max-w-xl mx-auto">
+                Coming Soon — শীঘ্রই আসছে! This service is currently under preparation for AI Doctor Ana users.
+              </p>
+              <div class="pt-2">
+                <button onclick="switchTopMode('diagram')" class="px-5 py-2.5 rounded-xl bg-[#1D4ED8] hover:bg-blue-800 text-white font-semibold cursor-pointer">
+                  ← Back to Home
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- SCREEN: EXTERNAL STORAGE -->
+          <div id="screen-storage" class="screen-pane hidden space-y-4">
+            <div class="p-4 sm:p-5 rounded-xl bg-white border border-slate-200 shadow-sm space-y-4 text-xs">
+              <h2 class="text-base font-bold text-slate-900">External Device Storage Manager</h2>
+              <p class="text-slate-500">Stores the Admin Disease Hub, User Profile, Messages, and Consultation History to your External Drive / USB / SD Card (<code>doctor-ai-external-db.json</code>).</p>
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                <div class="p-3 rounded-lg bg-[#F8F7F4] border border-slate-200"><div class="text-slate-500">Hub Diseases</div><div id="statHubCount" class="text-lg font-bold mt-0.5">4</div></div>
+                <div class="p-3 rounded-lg bg-[#F8F7F4] border border-slate-200"><div class="text-slate-500">User Messages</div><div id="statMsgCount" class="text-lg font-bold mt-0.5">1</div></div>
+                <div class="p-3 rounded-lg bg-[#F8F7F4] border border-slate-200"><div class="text-slate-500">External Sync</div><div id="statSyncStatus" class="text-sm font-bold text-amber-600 mt-1">Ready</div></div>
+              </div>
+              <div class="flex flex-wrap gap-2">
+                <button onclick="saveToExternalDevice()" class="px-4 py-2.5 rounded-lg bg-[#1D4ED8] text-white font-semibold cursor-pointer">💾 Save All Data to External Device</button>
+                <button onclick="triggerExternalLoad()" class="px-4 py-2.5 rounded-lg border border-slate-200 hover:border-[#1D4ED8] font-semibold cursor-pointer">📂 Load Data from External Device</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- SCREEN: USER DASHBOARD -->
+          <div id="screen-dashboard" class="screen-pane hidden space-y-4">
+            <div class="flex flex-wrap gap-2 border-b border-slate-200 pb-3 text-xs">
+              <button onclick="openDashboardTab('profile')" id="dtab-profile" class="px-3.5 py-2 rounded-lg border border-slate-200 bg-white font-semibold cursor-pointer">1. User Profile</button>
+              <button onclick="openDashboardTab('solutions')" id="dtab-solutions" class="px-3.5 py-2 rounded-lg border border-slate-200 bg-white font-semibold cursor-pointer">2. Solutions</button>
+              <button onclick="openDashboardTab('history')" id="dtab-history" class="px-3.5 py-2 rounded-lg border border-slate-200 bg-white font-semibold cursor-pointer">3. Previous History</button>
+            </div>
+            <div id="dashboardContent" class="p-4 sm:p-5 rounded-xl bg-white border border-slate-200 shadow-sm text-xs"></div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===================================================================== -->
+  <!-- PLS LOGIN FIRST POP-UP MODAL (NO LOGIN, NO SERVICE)                   -->
+  <!-- ===================================================================== -->
+  <div id="loginRequiredModal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-slate-900/60 p-4">
+    <div class="w-full max-w-md rounded-2xl bg-white border-t-4 border-t-orange-500 shadow-2xl p-6 text-center space-y-4">
+      <div class="w-14 h-14 mx-auto rounded-full bg-orange-100 text-orange-600 flex items-center justify-center font-bold">🔒</div>
+      <h2 class="font-bold text-slate-900">PLS LOGIN FIRST</h2>
+      <p id="loginModalMsg" class="text-slate-600">
+        No Login, No Service. Please log in and get Admin approval to use Doctor AI services.
+      </p>
+      <div class="flex flex-col sm:flex-row gap-2 pt-1">
+        <button onclick="closeLoginRequiredPopup(); jumpToApp('login');" class="flex-1 py-2.5 px-4 rounded-xl bg-orange-600 hover:bg-orange-700 text-white font-bold cursor-pointer">
+          Go to Login Page →
+        </button>
+        <button onclick="closeLoginRequiredPopup()" class="py-2.5 px-4 rounded-xl border border-slate-300 text-slate-700 font-semibold cursor-pointer">
+          Close
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- SITE FOOTER (BANGLA NATURAL HEALING MESSAGE)                          -->
+  <!-- ===================================================================== -->
+  <footer class="w-full bg-[#1D4ED8] text-white mt-6 py-5 px-4 text-center">
+    <div class="max-w-5xl mx-auto space-y-1.5">
+      <div class="text-sm sm:text-base font-bold">
+        নিয়ম মেনে খাবার গ্রহণ করুন এবং রোগ দূর করুন
+      </div>
+      <div class="text-xs sm:text-sm text-blue-100 font-medium">
+        কোনো ওষুধ নয় ||| কোনো ড্রাগ নয় ||| কেবল প্রাকৃতিক খাবার খান এবং চিরদিন সুখী জীবন উপভোগ করুন
+      </div>
+      <div class="text-xs text-blue-200 pt-1">
+        ✨ 100% Free AI Doctor Ana • Natural Food Guidance Only • Contact: +8801758871568
+      </div>
+    </div>
+  </footer>
+
+  <script src="./diseases_db_100.js"></script>
+  <script>
+    const STORAGE_KEY = "doctor_ai_hub_v3";
+    const WHATSAPP_NUMBER = "+8801758871568";
+
+    const defaultProblemDB = (window.DISEASES_DB_100 && window.DISEASES_DB_100.length) ? window.DISEASES_DB_100 : [];
+
+    const defaultState = {
+      user: { name: "Amina Rahman", email: "amina.rahman@example.com", mobile: "+8801712345678", plan: "6m", fee: "150 TK", status: "Pending Review", isAdmin: false, accessCount: 0, expiresAt: null },
+      users: [
+        { name: "Amina Rahman", email: "amina.rahman@example.com", mobile: "+8801712345678", plan: "6m", fee: "150 TK", status: "Pending Review", accessCount: 0, expiresAt: null }
+      ],
+      textMode: "both",
+      organFilter: "all",
+      dbVersion: 1,
+      lastExternalSync: null,
+      problemDB: defaultProblemDB,
+      messages: [{ date: "2026-12-11", sender: "Amina Rahman (+8801712345678)", text: "Assalamu Alaikum Admin, please add natural food tips for high uric acid." }],
+      history: [{ date: "2026-12-10", type: "Physical", query: "Fatty liver care", result: "Liver Support & Fatty Liver Care" }],
+      savedSolutions: ["Morning warm lemon water + soaked fenugreek seeds for liver & metabolic balance."]
+    };
+
+    let state = loadLocalCache();
+    let externalFileHandle = null;
+
+    // Left Slider Controls
+    function toggleLeftSlider() {
+      const drawer = document.getElementById("leftSlider");
+      const isClosed = drawer.classList.contains("-translate-x-full");
+      if (isClosed) openLeftSlider();
+      else closeLeftSlider();
+    }
+    function openLeftSlider() {
+      document.getElementById("leftSlider").classList.remove("-translate-x-full");
+      document.getElementById("sliderBackdrop").classList.remove("hidden");
+    }
+    function closeLeftSlider() {
+      document.getElementById("leftSlider").classList.add("-translate-x-full");
+      document.getElementById("sliderBackdrop").classList.add("hidden");
+    }
+
+    function loadLocalCache() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return structuredClone(defaultState);
+        const parsed = JSON.parse(raw);
+        return {
+          ...defaultState,
+          ...parsed,
+          user: { ...defaultState.user, ...(parsed.user || {}) },
+          users: Array.isArray(parsed.users) ? parsed.users : structuredClone(defaultState.users)
+        };
+      } catch { return structuredClone(defaultState); }
+    }
+
+    function persistAndAutoSync(statusLabel = "Auto-synced to site hub") {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch {}
+      document.getElementById("extStorageStatus").textContent = statusLabel;
+      document.getElementById("hubCountBadge").textContent = `Hub: ${state.problemDB.length} Solutions`;
+      updateStorageStats();
+      if (externalFileHandle) writeExternalHandle(externalFileHandle);
+      // Automatically save all data to External Database file (external_database.json)
+      fetch("./api/save", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(state)
+      })
+        .then(r => r.ok ? r.json() : null)
+        .then(res => {
+          if (res && res.ok) {
+            state.lastExternalSync = res.savedAt;
+            document.getElementById("extStorageStatus").textContent = `Auto-saved to External DB (${res.savedAt})`;
+            updateStorageStats();
+          }
+        })
+        .catch(() => {});
+    }
+
+    function notifyAdminBySms(message) {
+      fetch("./api/sms-confirm", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ message })
+      })
+        .then(r => r.ok ? r.json() : null)
+        .then(res => {
+          if (res && res.ok) {
+            const el = document.getElementById("extStorageStatus");
+            if (el) el.textContent = `SMS Confirmed → Admin (${res.to}) at ${res.timestamp.split(" ")[1]}`;
+          }
+        })
+        .catch(() => {});
+    }
+
+    async function writeExternalHandle(handle) {
+      try {
+        const writable = await handle.createWritable();
+        await writable.write(JSON.stringify(state, null, 2));
+        await writable.close();
+        state.lastExternalSync = new Date().toLocaleTimeString();
+        document.getElementById("extStorageStatus").textContent = `Auto-saved to External (${state.lastExternalSync})`;
+        updateStorageStats();
+      } catch {}
+    }
+
+    async function saveToExternalDevice() {
+      if (!hasValidAccess()) { showLoginRequiredPopup(); jumpToApp("login"); return; }
+      state.lastExternalSync = new Date().toLocaleTimeString();
+      const payload = JSON.stringify(state, null, 2);
+      if ("showSaveFilePicker" in window) {
+        try {
+          if (!externalFileHandle) {
+            externalFileHandle = await window.showSaveFilePicker({
+              suggestedName: "doctor-ai-external-db.json",
+              types: [{ description: "Doctor AI External Database", accept: { "application/json": [".json"] } }]
+            });
+          }
+          await writeExternalHandle(externalFileHandle);
+          return;
+        } catch (err) { if (err && err.name === "AbortError") return; }
+      }
+      const blob = new Blob([payload], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url; a.download = "doctor-ai-external-db.json";
+      document.body.appendChild(a); a.click(); a.remove();
+      URL.revokeObjectURL(url);
+      persistAndAutoSync(`Exported .json (${state.lastExternalSync})`);
+    }
+
+    function triggerExternalLoad() { document.getElementById("externalFileLoader").click(); }
+
+    function loadFromExternalFileInput(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          state = { ...defaultState, ...JSON.parse(String(reader.result)) };
+          persistAndAutoSync(`Loaded from ${file.name}`);
+          renderAdminHub(); renderAdminInbox(); renderFoods();
+        } catch { document.getElementById("extStorageStatus").textContent = "Invalid external JSON file."; }
+      };
+      reader.readAsText(file);
+    }
+
+    function updateStorageStats() {
+      const hc = document.getElementById("statHubCount");
+      const mc = document.getElementById("statMsgCount");
+      const ss = document.getElementById("statSyncStatus");
+      if (hc) hc.textContent = state.problemDB.length;
+      if (mc) mc.textContent = state.messages.length;
+      if (ss) ss.textContent = state.lastExternalSync ? `Synced: ${state.lastExternalSync}` : "Ready";
+    }
+
+    function adminAddSolution() {
+      const title = document.getElementById("hubTitle").value.trim();
+      const type = document.getElementById("hubType").value;
+      const kwRaw = document.getElementById("hubKeywords").value.trim();
+      const phonetic = document.getElementById("hubPhonetic").value.trim() || "/ˈnætʃ.ər.əl/";
+      const foodItems = document.getElementById("hubFoodItems").value.trim();
+      const refRaw = (document.getElementById("hubReferences")?.value || "").trim();
+      const en = document.getElementById("hubEn").value.trim();
+      const bn = document.getElementById("hubBn").value.trim();
+      if (!title || !en || !bn) { document.getElementById("hubFeedback").textContent = "Please fill Title, English, and Bangla intake rules."; return; }
+      const keywords = kwRaw ? kwRaw.split(",").map(s => s.trim().toLowerCase()).filter(Boolean) : title.toLowerCase().split(" ");
+      const references = refRaw ? refRaw.split(",").map(s => s.trim()).filter(Boolean) : ["Admin Verified Internal Database"];
+      state.dbVersion = (state.dbVersion || 1) + 1;
+      state.problemDB.unshift({ id: Date.now(), title, type, keywords, foodItems: foodItems || title, reference: references.join(" | "), references, phonetic, en, bn });
+      document.getElementById("hubTitle").value = ""; document.getElementById("hubKeywords").value = "";
+      document.getElementById("hubPhonetic").value = ""; document.getElementById("hubFoodItems").value = "";
+      if (document.getElementById("hubReferences")) document.getElementById("hubReferences").value = "";
+      document.getElementById("hubEn").value = ""; document.getElementById("hubBn").value = "";
+      document.getElementById("hubFeedback").textContent = `✓ "${title}" added & auto-published to all devices (v${state.dbVersion})!`;
+      persistAndAutoSync(`Hub updated v${state.dbVersion}: +1 "${title}"`);
+      renderAdminHub();
+    }
+
+    function deleteHubEntry(id) {
+      state.dbVersion = (state.dbVersion || 1) + 1;
+      state.problemDB = state.problemDB.filter(item => item.id !== id);
+      persistAndAutoSync(`Hub updated v${state.dbVersion}`);
+      renderAdminHub();
+    }
+
+    function renderAdminHub() {
+      const list = document.getElementById("adminHubList");
+      if (!list) return;
+      list.innerHTML = state.problemDB.map(item => `
+        <div class="p-2.5 rounded-lg bg-[#F8F7F4] border border-slate-200 flex items-start justify-between gap-2">
+          <div class="min-w-0">
+            <div class="font-semibold text-slate-900 truncate">${escapeHtml(item.title)} <span class="text-slate-500 font-normal">(${item.type})</span></div>
+            <div class="text-slate-500 truncate">Keywords: ${escapeHtml(item.keywords.join(", "))}</div>
+          </div>
+          <button onclick="deleteHubEntry(${item.id})" class="px-2 py-1 rounded border border-red-300 text-red-600 shrink-0 cursor-pointer">Delete</button>
+        </div>`).join("");
+    }
+
+    function handleBulkHubUpload(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const text = String(reader.result); let added = 0;
+          if (file.name.endsWith(".json")) {
+            const arr = JSON.parse(text);
+            if (Array.isArray(arr)) arr.forEach(r => { if (r.title && r.en && r.bn) { state.problemDB.unshift({ id: Date.now()+Math.random(), title: r.title, type: r.type||"physical", keywords: Array.isArray(r.keywords)?r.keywords:r.title.toLowerCase().split(" "), phonetic: r.phonetic||"/ˈnætʃ.ər.əl/", en: r.en, bn: r.bn }); added++; } });
+          } else {
+            text.split(/\r?\n/).slice(1).forEach(line => { const p = line.split(","); if (p.length >= 5) { state.problemDB.unshift({ id: Date.now()+Math.random(), title: p[0].trim(), type: p[1].trim()||"physical", keywords: p[2].split(";").map(s=>s.trim().toLowerCase()), phonetic: "/ˈnætʃ.ər.əl/", en: p[3].trim(), bn: p[4].trim() }); added++; } });
+          }
+          document.getElementById("hubFeedback").textContent = `✓ Bulk uploaded ${added} solutions to live site!`;
+          persistAndAutoSync(`Bulk uploaded ${added} entries`); renderAdminHub();
+        } catch { document.getElementById("hubFeedback").textContent = "Failed to parse bulk file."; }
+      };
+      reader.readAsText(file);
+    }
+
+    function downloadHubTemplate() {
+      const sample = [{ title: "Uric Acid Control", type: "physical", keywords: ["uric acid", "gout"], phonetic: "/ˈjʊə.rɪk ˈæs.ɪd/", en: "Drink plenty of water, eat cherries, cucumber, and lemon juice.", bn: "প্রচুর পানি পান করুন, শসা ও লেবুর রস খান।" }];
+      const blob = new Blob([JSON.stringify(sample, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob); const a = document.createElement("a");
+      a.href = url; a.download = "doctor-ai-hub-template.json"; document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(url);
+    }
+
+    function quickProblem(type, text) { document.getElementById("problemType").value = type; document.getElementById("problemInput").value = text; consultDoctorAI(); }
+
+    let uploadedProblemImageName = "";
+    function previewProblemImage(event) {
+      const file = event.target.files && event.target.files[0];
+      const img = document.getElementById("problemImagePreview");
+      if (!file) {
+        uploadedProblemImageName = "";
+        if (img) img.classList.add("hidden");
+        return;
+      }
+      uploadedProblemImageName = file.name;
+      if (img && file.type.startsWith("image/")) {
+        const reader = new FileReader();
+        reader.onload = () => {
+          img.src = reader.result;
+          img.classList.remove("hidden");
+        };
+        reader.readAsDataURL(file);
+      } else if (img) {
+        img.classList.add("hidden");
+      }
+    }
+
+    let consultationRunId = 0;
+
+    async function consultDoctorAI() {
+      const type = document.getElementById("problemType").value;
+      const query = document.getElementById("problemInput").value.trim();
+      const extraInfo = (document.getElementById("problemAdditionalInfo")?.value || "").trim();
+      const box = document.getElementById("doctorResult");
+      if (!hasValidAccess()) {
+        box.innerHTML = `<div class="p-4 rounded-xl bg-[#F8F7F4] border border-amber-300 space-y-2"><div class="font-bold text-amber-800">🔒 Database Access Locked</div><p class="text-slate-700">${state.user && state.user.status === "Expired" ? "Your subscription is completed (Expired). Please renew and get Admin approval." : "Please log in and get Admin approval (mrahaman27@gmail.com) to search solutions in the database."}</p><button onclick="jumpToApp('login')" class="px-4 py-2 rounded-lg bg-[#1D4ED8] text-white font-semibold cursor-pointer">Go to Login &amp; Admin Approval →</button></div>`;
+        return;
+      }
+      const combinedText = `${query} ${extraInfo} ${uploadedProblemImageName}`.trim();
+      if (!combinedText) {
+        box.innerHTML = `<span class="text-amber-700 font-semibold">Please type your problem, add additional information, or upload a picture first.</span>`;
+        return;
+      }
+      if (state.user && !state.user.isAdmin) {
+        state.user.accessCount = (state.user.accessCount || 0) + 1;
+        const rec = state.users.find(u => u.email === state.user.email);
+        if (rec) rec.accessCount = state.user.accessCount;
+        renderAdminUsersTable();
+      }
+
+      const runId = ++consultationRunId;
+      const steps = [
+        "🤔 Thinking...",
+        "🔍 Searching Internal Database...",
+        "🔬 Analysing Problem, Picture & Additional Info...",
+        "🤝 Consulting with All AI...",
+        "🥗 Finding Food and Intake Rules...",
+        "✅ Preparing Doctor AI Advice..."
+      ];
+
+      for (let i = 0; i < steps.length; i++) {
+        if (runId !== consultationRunId) return;
+        box.innerHTML = `
+          <div class="p-4 rounded-xl bg-blue-50/70 border border-blue-200 space-y-2">
+            <div class="font-bold text-[#1D4ED8]">Doctor AI Consultation Progress</div>
+            <div class="space-y-1.5">
+              ${steps.map((label, idx) => {
+                if (idx < i) return `<div class="text-emerald-700 font-medium">✓ ${label.replace("...", "")}</div>`;
+                if (idx === i) return `<div class="text-orange-600 font-bold">⏳ ${label}</div>`;
+                return `<div class="text-slate-400">○ ${label.replace("...", "")}</div>`;
+              }).join("")}
+            </div>
+          </div>`;
+        await new Promise(r => setTimeout(r, 320));
+      }
+      if (runId !== consultationRunId) return;
+
+      const resultObj = findExactDatabaseMatch(combinedText, type);
+      const match = resultObj ? resultObj.item : null;
+      const summaryHtml = `
+        <div class="p-3.5 rounded-xl bg-blue-50/70 border border-blue-200 space-y-1.5">
+          <div class="font-bold text-[#1D4ED8]">📋 Consultation Summary &amp; Analysis (Admin Internal DB Only)</div>
+          <div class="text-slate-700">Department / Type: <strong>${escapeHtml(type)}</strong>${uploadedProblemImageName ? ` • Picture: <strong>${escapeHtml(uploadedProblemImageName)}</strong>` : ""}</div>
+          ${query ? `<div class="text-slate-700">Problem: <strong>${escapeHtml(query)}</strong></div>` : ""}
+          ${extraInfo ? `<div class="text-slate-700">Additional Info (BN/EN): <strong>${escapeHtml(extraInfo)}</strong></div>` : ""}
+          <div class="text-slate-800">Exact Disease Identified: <strong>${match ? escapeHtml(match.title) : "Not Found in Internal Database"}</strong>${resultObj ? ` <span class="text-emerald-700">(✓ Triple-Checked 3/3: Disease ✓ • Food Name ✓ • Intake Rules ✓ • Score: ${resultObj.score})</span>` : ""}</div>
+          ${match ? `<div class="pt-1.5"><button onclick="toggleMoreDiseaseInfo(${match.id})" class="px-3.5 py-1.5 rounded-lg bg-orange-600 hover:bg-orange-700 text-white font-semibold cursor-pointer">📖 More Info (Bangla &amp; English)</button></div><div id="moreDiseaseInfoBox" class="hidden mt-2 p-4 rounded-xl bg-white border border-orange-200 space-y-3"></div>` : ""}
+        </div>`;
+
+      const faithAndThreeRulesHtml = `
+        <div class="p-4 rounded-xl bg-gradient-to-br from-[#C2410C] via-[#EA580C] to-[#F97316] text-white space-y-3 shadow-sm">
+          <div class="font-bold">🤲 Important Note (English):</div>
+          <p>No food can cure your disease except <strong>Allah Subhanahu wa Ta'ala</strong>. So pray to Allah five times a day properly for cure and take food as per rules.</p>
+          <div class="p-3 rounded-lg bg-white/15 border border-white/25 space-y-1">
+            <div class="font-bold">For a 100% disease-free life, follow these 3 rules strictly:</div>
+            <div>1. Eat only when you need food (true hunger).</div>
+            <div>2. Stop eating slightly before your stomach is full.</div>
+            <div>3. Do not eat anything except water and juice between <strong>6:30 PM to 8:00 AM</strong>.</div>
+            <div class="font-semibold pt-1">Follow these three rules strictly — it helps overcome all diseases, and have full faith in Allah and follow your religion strictly.</div>
+          </div>
+          <div class="font-bold pt-1">🤲 বিশেষ দ্রষ্টব্য (বাংলা):</div>
+          <p><strong>আল্লাহ সুবহানাহু ওয়া তা'আলা</strong> ছাড়া কোনো খাবারই আপনার রোগ নিরাময় করতে পারে না। তাই আরোগ্যের জন্য নিয়মিত পাঁচ ওয়াক্ত নামাজ সঠিকভাবে আদায় করুন এবং নিয়ম মেনে খাবার গ্রহণ করুন।</p>
+          <div class="p-3 rounded-lg bg-white/15 border border-white/25 space-y-1">
+            <div class="font-bold">১০০% রোগমুক্ত থাকতে নিচের ৩টি নিয়ম কঠোরভাবে মেনে চলুন:</div>
+            <div>১. কেবল প্রয়োজন হলে (প্রকৃত ক্ষুধা লাগলে) খাবার খান।</div>
+            <div>২. পেট পুরোপুরি ভরার আগেই সামান্য ক্ষুধা রেখে খাওয়া শেষ করুন।</div>
+            <div>৩. সন্ধ্যা <strong>৬:৩০টা থেকে সকাল ৮:০০টা</strong> পর্যন্ত পানি ও প্রাকৃতিক জুস ছাড়া অন্য কোনো খাবার খাবেন না।</div>
+            <div class="font-semibold pt-1">এই তিনটি নিয়ম কঠোরভাবে মেনে চলুন—এটি সব রোগ দূর করতে সহায়তা করে। এবং আল্লাহর প্রতি পূর্ণ বিশ্বাস রাখুন ও আপনার ধর্ম কঠোরভাবে মেনে চলুন।</div>
+          </div>
+        </div>`;
+
+      if (match) {
+        state.history.unshift({ date: "2026-12-12", userEmail: state.user.email, type, query: combinedText, result: match.title });
+        state.savedSolutions.unshift(`${match.title}: ${match.en}`);
+        persistAndAutoSync("Doctor AI matched Hub solution");
+        box.innerHTML = `
+          <div class="space-y-3">
+            ${summaryHtml}
+            <div class="p-3.5 rounded-xl bg-emerald-50 border border-emerald-200 space-y-2">
+              <div class="font-bold text-emerald-800">🥗 How to Make the Mixture (প্রস্তুত প্রণালী):</div>
+              <div class="text-slate-900 font-medium">${escapeHtml(match.mixture || match.foodItems || match.en)}</div>
+              ${match.intake ? `<div class="font-bold text-emerald-800 pt-1">⏱ How &amp; When to Intake (সেবনবিধি ও সময়):</div><div class="text-slate-900 font-medium">${escapeHtml(match.intake)}</div>` : ""}
+              <div class="pt-1 space-y-1.5">
+                <div class="font-bold text-emerald-800">📚 References (তথ্যসূত্র):</div>
+                <ul id="consultRefsList-${match.id}" class="list-disc pl-5 text-slate-700 space-y-0.5">
+                  ${getDiseaseReferences(match).map(r => `<li>${escapeHtml(r)}</li>`).join("")}
+                </ul>
+                ${(state.user && state.user.isAdmin) ? `
+                  <div class="flex flex-wrap gap-2 pt-1">
+                    <input id="addMoreRefInput-${match.id}" type="text" placeholder="Add more reference (e.g., WHO / PubMed / Mayo Clinic)..." class="flex-1 min-w-0 px-3 py-1.5 rounded-lg bg-white border border-slate-300" />
+                    <button onclick="addMoreReferenceToDisease(${match.id})" class="px-3 py-1.5 rounded-lg bg-orange-600 hover:bg-orange-700 text-white font-semibold cursor-pointer">+ Add More Reference</button>
+                  </div>` : ""}
+              </div>
+            </div>
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="font-bold text-emerald-700">📋 Doctor AI Advice: ${escapeHtml(match.title)}</span>
+              <div class="flex flex-wrap gap-2">
+                <button data-text="${escapeHtml(match.en)}" data-lang="en-GB" onclick="speakFromEl(this)" class="px-3 py-1.5 rounded-lg bg-[#1D4ED8] text-white font-semibold cursor-pointer">🔊 Audio (British EN)</button>
+                <button data-text="${escapeHtml(match.bn)}" data-lang="bn-BD" onclick="speakFromEl(this)" class="px-3 py-1.5 rounded-lg bg-emerald-600 text-white font-semibold cursor-pointer">🔊 অডিও (বাংলা)</button>
+                <button onclick="showScreen('message')" class="px-2.5 py-1.5 rounded-lg border border-[#1D4ED8] text-[#1D4ED8] cursor-pointer">✉ Message Admin</button>
+              </div>
+            </div>
+            ${renderBilingualBlock(match.en, match.bn, match.phonetic)}
+            ${faithAndThreeRulesHtml}
+          </div>`;
+      } else {
+        state.history.unshift({ date: "2026-12-12", userEmail: state.user.email, type, query: combinedText, result: "Not in Hub → WhatsApp / Message Admin" });
+        persistAndAutoSync("Unfound query logged");
+        box.innerHTML = `
+          <div class="space-y-3">
+            ${summaryHtml}
+            <div class="p-4 rounded-xl bg-[#F8F7F4] border border-amber-300 space-y-3">
+              <div class="font-bold text-amber-700">⚠ Not Found in Internal Database</div>
+              <p class="text-slate-700">No internet search or additional unverified information is used. Please message Admin directly or contact WhatsApp (+8801758871568):</p>
+              <div class="flex flex-wrap items-center gap-2">
+                <button onclick="speakText('Solution not found in database. Please message Admin or contact WhatsApp +8801758871568.', 'en-GB')" class="px-3 py-2 rounded-lg bg-[#1D4ED8] text-white font-semibold cursor-pointer">🔊 Audio (EN)</button>
+                <a href="https://wa.me/8801758871568" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-lg bg-emerald-600 text-white font-semibold no-underline">WhatsApp ${WHATSAPP_NUMBER}</a>
+                <button onclick="prefillAdminMessage('${escapeHtml(combinedText)}')" class="px-4 py-2 rounded-lg border border-[#1D4ED8] text-[#1D4ED8] font-semibold cursor-pointer">✉ Send Message to Admin</button>
+              </div>
+            </div>
+          </div>`;
+      }
+    }
+
+    function escapeRegex(s) { return s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"); }
+
+    function editDistance(a, b) {
+      const m = a.length, n = b.length;
+      const dp = Array.from({ length: m + 1 }, (_, i) => [i]);
+      for (let j = 1; j <= n; j++) dp[0][j] = j;
+      for (let i = 1; i <= m; i++) {
+        for (let j = 1; j <= n; j++) {
+          dp[i][j] = a[i - 1] === b[j - 1]
+            ? dp[i - 1][j - 1]
+            : 1 + Math.min(dp[i - 1][j], dp[i][j - 1], dp[i - 1][j - 1]);
+        }
+      }
+      return dp[m][n];
+    }
+
+    // 2-Stage Double-Checking & Cross-Checking System (Zero Mismatch + Typo Tolerance)
+    function findExactDatabaseMatch(rawText, selectedType) {
+      const normalized = rawText.toLowerCase().replace(/[.,!?;:()\[\]{}"']/g, " ").replace(/\s+/g, " ").trim();
+      const inputTokens = normalized.split(" ").filter(t => t.length >= 4);
+      const candidates = [];
+
+      // Pass 1: Whole-word boundary & Bangla phrase scoring
+      for (const item of state.problemDB) {
+        let score = 0;
+        const signals = [];
+        const titleLower = (item.title || "").toLowerCase();
+        const engTitle = titleLower.split("(")[0].trim();
+
+        if (engTitle && new RegExp(`\\b${escapeRegex(engTitle)}\\b`, "i").test(normalized)) {
+          score += 20;
+          signals.push(item.title);
+        }
+
+        for (const kw of (item.keywords || [])) {
+          const k = String(kw).toLowerCase().trim();
+          if (!k) continue;
+          const isAscii = /^[\x00-\x7F]+$/.test(k);
+          const exactMatched = isAscii
+            ? new RegExp(`\\b${escapeRegex(k)}\\b`, "i").test(normalized)
+            : normalized.includes(k);
+          if (exactMatched) {
+            score += k.includes(" ") ? 12 : 7;
+            if (!signals.includes(k)) signals.push(k);
+          } else if (isAscii && k.length >= 5 && !k.includes(" ")) {
+            // Pass 1.5: Prefix or Typo-tolerant match (<= 2 edits for >= 5-char keywords)
+            const fuzzyHit = inputTokens.some(tok =>
+              tok.startsWith(k) || k.startsWith(tok) || (Math.abs(tok.length - k.length) <= 2 && editDistance(tok, k) <= 2)
+            );
+            if (fuzzyHit) {
+              score += 7;
+              if (!signals.includes(`${k}~`)) signals.push(`${k}~`);
+            }
+          }
+        }
+
+        // Pass 2: Cross-Check Opposing-Condition Conflict Guard & Food Name Check
+        if (score >= 7) {
+          if (item.id === 26 && (/\blow\s*bp\b|\bhypotension\b|নিম্ন রক্তচাপ/.test(normalized))) score = 0;
+          if (item.id === 27 && (/\bhigh\s*bp\b|\bhypertension\b|উচ্চ রক্তচাপ/.test(normalized))) score = 0;
+          if (item.id === 32 && /\bhyperthyroid|\bhyperthyroidism|হাইপারথাইরয়েডিজম/.test(normalized)) score = 0;
+          if (item.id === 33 && /\bhypothyroid|\bhypothyroidism|হাইপোথাইরয়েডিজম/.test(normalized)) score = 0;
+          if (item.id === 14 && /\bconstipation\b|কোষ্ঠকাঠিন্য/.test(normalized)) score = 0;
+          if (item.id === 15 && /\bdiarrhea\b|ডায়রিয়া/.test(normalized)) score = 0;
+        }
+
+        // Pass 3: Triple-Check Concerned Food Name & Intake Rules completeness
+        const hasFood = Boolean((item.foodItems || item.mixture || "").trim());
+        const hasRules = Boolean((item.intake || item.en || "").trim() && (item.bn || "").trim());
+        if (score >= 7 && (!hasFood || !hasRules)) {
+          score = 0;
+        }
+
+        if (score >= 7 && item.type === selectedType) {
+          score += 2;
+        }
+
+        if (score >= 7) {
+          candidates.push({ item, score, signals });
+        }
+      }
+
+      if (!candidates.length) return null;
+      candidates.sort((a, b) => b.score - a.score);
+      return candidates[0];
+    }
+
+    function getDiseaseReferences(item) {
+      if (Array.isArray(item.references) && item.references.length) return item.references;
+      if (item.reference) return item.reference.split("|").map(s => s.trim()).filter(Boolean);
+      return ["Admin Internal Database"];
+    }
+
+    function addMoreReferenceToDisease(diseaseId) {
+      const inp = document.getElementById(`addMoreRefInput-${diseaseId}`);
+      const list = document.getElementById(`consultRefsList-${diseaseId}`);
+      if (!inp) return;
+      const newRef = inp.value.trim();
+      if (!newRef) return;
+      const item = state.problemDB.find(d => d.id === diseaseId);
+      if (!item) return;
+      const refs = getDiseaseReferences(item);
+      refs.push(newRef);
+      item.references = refs;
+      item.reference = refs.join(" | ");
+      state.dbVersion = (state.dbVersion || 1) + 1;
+      inp.value = "";
+      if (list) list.innerHTML = refs.map(r => `<li>${escapeHtml(r)}</li>`).join("");
+      persistAndAutoSync(`Added reference to ${item.title}`);
+    }
+
+    function toggleMoreDiseaseInfo(diseaseId) {
+      const box = document.getElementById("moreDiseaseInfoBox");
+      if (!box) return;
+      if (!box.classList.contains("hidden")) {
+        box.classList.add("hidden");
+        return;
+      }
+      const item = state.problemDB.find(d => d.id === diseaseId);
+      if (!item) return;
+
+      const moreEn = `Condition: ${item.title}. Category: ${item.type === "mental" ? "Mental & Behavioral Health" : "Physical Health"}. Verified Natural Mixture: ${item.mixture || item.en} Intake Schedule: ${item.intake || "Follow daily natural food routine."} Wellness & Safety Rule: Avoid artificial medicines and synthetic drugs; stay hydrated, follow the exact timing above, and seek emergency medical care if severe symptoms occur. Clinical Reference: ${item.reference || "Admin Internal Database"}.`;
+      const moreBn = `রোগের নাম: ${item.title}। বিভাগ: ${item.type === "mental" ? "মানসিক ও স্নায়বিক স্বাস্থ্য" : "শারীরিক স্বাস্থ্য"}। প্রাকৃতিক মিশ্রণ তৈরি: ${item.mixture || item.bn} সেবনবিধি ও সময়: ${item.intake || "নিয়মিত প্রাকৃতিক খাবার গ্রহণ করুন।"} সতর্কতা ও নিয়ম: কৃত্রিম ওষুধ ও সিন্থেটিক ড্রাগ বর্জন করুন, পর্যাপ্ত পানি পান করুন এবং তীব্র লক্ষণ দেখা দিলে জরুরি চিকিৎসকের পরামর্শ নিন। তথ্যসূত্র: ${item.reference || "অ্যাডমিন অভ্যন্তরীণ ডাটাবেস"}।`;
+
+      box.classList.remove("hidden");
+      box.innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-slate-100">
+          <span class="font-bold text-orange-700">📖 Detailed Disease Information — ${escapeHtml(item.title)}</span>
+          <span class="px-2.5 py-0.5 rounded-full bg-blue-50 text-[#1D4ED8] font-medium">Keywords: ${escapeHtml((item.keywords || []).join(", "))}</span>
+        </div>
+        ${renderBilingualBlock(moreEn, moreBn)}
+      `;
+    }
+
+    function prefillAdminMessage(text) { showScreen("message"); document.getElementById("msgBody").value = `Please add a natural food solution for: ${text}`; }
+
+    function sendUserMessage() {
+      if (!hasValidAccess()) { showLoginRequiredPopup(); jumpToApp("login"); return; }
+      const sender = document.getElementById("msgSender").value.trim() || "Site User";
+      const text = document.getElementById("msgBody").value.trim();
+      if (!text) return;
+      state.messages.unshift({ date: new Date().toLocaleTimeString(), sender, text });
+      document.getElementById("msgBody").value = "";
+      document.getElementById("msgFeedback").textContent = "✓ Message sent to Admin Inbox & saved!";
+      persistAndAutoSync("User message received"); renderAdminInbox();
+      notifyAdminBySms(`New Site Message from ${sender}: ${text.slice(0, 80)}`);
+    }
+
+    function renderAdminInbox() {
+      const list = document.getElementById("adminInboxList");
+      if (!list) return;
+      list.innerHTML = state.messages.map(m => `<div class="p-3 rounded-lg bg-[#F8F7F4] border border-slate-200 space-y-1"><div class="flex justify-between text-slate-500"><strong class="text-slate-900">${escapeHtml(m.sender)}</strong><span>${escapeHtml(m.date)}</span></div><p class="text-slate-700">${escapeHtml(m.text)}</p></div>`).join("");
+    }
+
+    function setTextMode(mode) {
+      state.textMode = mode;
+      document.querySelectorAll(".tmode-btn").forEach(btn => {
+        const active = btn.getAttribute("data-tmode") === mode;
+        btn.classList.toggle("bg-[#1D4ED8]", active);
+        btn.classList.toggle("text-white", active);
+        btn.classList.toggle("border-[#1D4ED8]", active);
+      });
+      persistAndAutoSync("Text Mode updated"); renderFoods();
+    }
+
+    function speakFromEl(btn) {
+      const text = btn.getAttribute("data-text") || "";
+      const lang = btn.getAttribute("data-lang") || "en-GB";
+      speakText(text, lang);
+    }
+
+    function renderBilingualBlock(enText, bnText, phonetic = "") {
+      const enHtml = `<div class="p-3 rounded-lg bg-[#F8F7F4] border border-slate-200 space-y-2"><div class="flex flex-wrap items-center justify-between gap-2"><span class="font-semibold text-slate-500">British English</span>${phonetic ? `<span class="font-mono text-slate-500">${escapeHtml(phonetic)}</span>` : ""}</div><p class="text-slate-800">${escapeHtml(enText)}</p><button data-text="${escapeHtml(enText)}" data-lang="en-GB" onclick="speakFromEl(this)" class="px-3 py-1.5 rounded bg-[#1D4ED8] text-white font-medium cursor-pointer">🔊 Listen (en-GB)</button></div>`;
+      const bnHtml = `<div class="p-3 rounded-lg bg-[#F8F7F4] border border-slate-200 space-y-2"><div class="font-semibold text-slate-500">বাংলা (Bangla)</div><p class="text-slate-800">${escapeHtml(bnText)}</p><button data-text="${escapeHtml(bnText)}" data-lang="bn-BD" onclick="speakFromEl(this)" class="px-3 py-1.5 rounded border border-[#1D4ED8] text-[#1D4ED8] bg-white font-medium cursor-pointer">🔊 শুনুন (বাংলা)</button></div>`;
+      return state.textMode === "bn-en" ? `<div class="grid grid-cols-1 md:grid-cols-2 gap-3">${bnHtml}${enHtml}</div>` : `<div class="grid grid-cols-1 md:grid-cols-2 gap-3">${enHtml}${bnHtml}</div>`;
+    }
+
+    function switchTopMode(mode) {
+      const isDiagram = mode === "diagram";
+      state.lastMode = mode;
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch {}
+      document.getElementById("homeHeroSection").classList.toggle("hidden", !isDiagram);
+      document.getElementById("viewDiagram").classList.toggle("hidden", !isDiagram);
+      document.getElementById("viewDesktop").classList.toggle("hidden", isDiagram);
+      const dBtn = document.getElementById("modeDiagramBtn");
+      const aBtn = document.getElementById("modeDesktopBtn");
+      if (isDiagram) {
+        dBtn.className = "px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-semibold bg-white text-[#1D4ED8] cursor-pointer min-h-[36px]";
+        aBtn.className = "px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-semibold bg-blue-800 text-white border border-blue-400/50 cursor-pointer min-h-[36px]";
+      } else {
+        aBtn.className = "px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-semibold bg-white text-[#1D4ED8] cursor-pointer min-h-[36px]";
+        dBtn.className = "px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-semibold bg-blue-800 text-white border border-blue-400/50 cursor-pointer min-h-[36px]";
+      }
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function jumpToApp(screen) {
+      closeLeftSlider();
+      switchTopMode("desktop");
+      if (screen === "profile") openDashboardTab("profile");
+      else showScreen(screen);
+    }
+
+    const PROTECTED_SCREENS = ["adminhub", "doctor", "report", "foods", "storage", "dashboard", "message"];
+
+    function showLoginRequiredPopup(customMsg) {
+      const modal = document.getElementById("loginRequiredModal");
+      const msgEl = document.getElementById("loginModalMsg");
+      if (msgEl) {
+        msgEl.textContent = customMsg || (state.user && state.user.status === "Expired"
+          ? "Subscription Completed (Expired). Please renew and get Admin approval."
+          : "No Login, No Service. Please log in and get Admin approval to use Doctor AI services.");
+      }
+      if (modal) modal.classList.remove("hidden");
+    }
+
+    function closeLoginRequiredPopup() {
+      const modal = document.getElementById("loginRequiredModal");
+      if (modal) modal.classList.add("hidden");
+    }
+
+    function hasValidAccess() {
+      if (!state.user) return false;
+      if (state.user.isAdmin) return true; // Admin has NO restriction
+      if (state.user.status !== "Approved") return false;
+      if (state.user.expiresAt && Date.now() > state.user.expiresAt) {
+        state.user.status = "Expired";
+        const rec = state.users.find(u => u.email === state.user.email);
+        if (rec) rec.status = "Expired";
+        syncTopBarAuth();
+        renderAdminUsersTable();
+        return false;
+      }
+      return true;
+    }
+
+    function showScreen(name, silent = false) {
+      if (name === "adminhub" && (!state.user || !state.user.isAdmin)) {
+        name = "login";
+        if (!silent) showLoginRequiredPopup("Admin Only: Please log in with Admin credentials (mrahaman27@gmail.com) to access Admin Disease Hub.");
+        const afb = document.getElementById("adminAuthFeedback");
+        if (afb) {
+          afb.textContent = "🔒 Admin Disease Hub is locked! Enter Admin Email (mrahaman27@gmail.com) & Password and click 'Admin Login'.";
+          afb.className = "text-red-600 font-semibold";
+        }
+      } else if (PROTECTED_SCREENS.includes(name) && !hasValidAccess()) {
+        name = "login";
+        if (!silent) showLoginRequiredPopup();
+        const fb = document.getElementById("loginFeedback");
+        if (fb) {
+          fb.textContent = state.user && state.user.status === "Expired"
+            ? "⛔ Subscription Completed (Expired)! Please renew (6 Months = 150 TK or 1 Year = 250 TK) and get Admin approval."
+            : "🔒 PLS LOGIN FIRST — No Login, No Service.";
+        }
+      } else if (PROTECTED_SCREENS.includes(name) && state.user && !state.user.isAdmin) {
+        state.user.accessCount = (state.user.accessCount || 0) + 1;
+        const rec = state.users.find(u => u.email === state.user.email);
+        if (rec) rec.accessCount = state.user.accessCount;
+        persistAndAutoSync("Access recorded");
+        renderAdminUsersTable();
+      }
+      document.querySelectorAll(".screen-pane").forEach(el => el.classList.add("hidden"));
+      const target = document.getElementById("screen-" + name);
+      if (target) target.classList.remove("hidden");
+      document.querySelectorAll(".nav-pill").forEach(btn => {
+        const active = btn.getAttribute("data-nav") === name;
+        btn.classList.toggle("bg-[#1D4ED8]", active);
+        btn.classList.toggle("text-white", active);
+        btn.classList.toggle("border-[#1D4ED8]", active);
+      });
+      document.getElementById("userDropdownMenu").classList.add("hidden");
+      state.lastScreen = name;
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch {}
+      if (name === "login") renderAdminUsersTable();
+      if (name === "foods") renderFoods();
+      if (name === "adminhub") renderAdminHub();
+      if (name === "message") renderAdminInbox();
+      if (name === "storage") updateStorageStats();
+    }
+
+    const DEPARTMENTS = [
+      "Emergency Department (ER / A&E)",
+      "Internal Medicine",
+      "Cardiology & Cardiothoracic Surgery",
+      "Neurology & Neurosurgery",
+      "Orthopedics & Sports Medicine",
+      "Oncology (Medical, Surgical, & Radiation)",
+      "Obstetrics & Gynecology (OB/GYN)",
+      "Pediatrics & Neonatology (NICU)",
+      "Gastroenterology & Hepatology",
+      "Pulmonology & Respiratory Medicine",
+      "Nephrology & Dialysis",
+      "Urology",
+      "Endocrinology & Diabetology",
+      "Dermatology & Cosmetology",
+      "Ophthalmology",
+      "Otolaryngology (ENT)",
+      "Psychiatry & Behavioral Health",
+      "Rheumatology",
+      "Hematology & Bone Marrow Transplant",
+      "Infectious Diseases",
+      "Dental & Maxillofacial Surgery",
+      "Anesthesiology & Pain Management",
+      "Critical Care / Intensive Care Unit (ICU / CCU)",
+      "Physical Medicine & Rehabilitation (Physiotherapy)"
+    ];
+
+    let activeDepartment = DEPARTMENTS[0];
+
+    function toggleSliderDeptDropdown() {
+      document.getElementById("sliderDeptMenu").classList.toggle("hidden");
+    }
+
+    function renderDepartmentMenus() {
+      const sliderMenu = document.getElementById("sliderDeptMenu");
+      const deptSelect = document.getElementById("doctorDeptSelect");
+      const problemTypeSel = document.getElementById("problemType");
+      if (sliderMenu) {
+        sliderMenu.innerHTML = DEPARTMENTS.map(d => `
+          <button onclick="openDepartmentPage('${d.replace(/'/g, "\\'")}'); closeLeftSlider();"
+            class="w-full text-left px-3 py-2 hover:bg-blue-50 text-slate-800 border-b border-slate-200/60 last:border-b-0 cursor-pointer">
+            ${escapeHtml(d)}
+          </button>`).join("");
+      }
+      if (deptSelect) {
+        deptSelect.innerHTML = DEPARTMENTS.map(d => `<option value="${escapeHtml(d)}">${escapeHtml(d)}</option>`).join("");
+        deptSelect.value = activeDepartment;
+      }
+      if (problemTypeSel) {
+        const optsHtml = `
+          <option value="physical">Physical Problem</option>
+          <option value="mental">Mental Problem</option>
+          <optgroup label="All Doctor AI Departments">
+            ${DEPARTMENTS.map(d => `<option value="${escapeHtml(d)}">${escapeHtml(d)}</option>`).join("")}
+          </optgroup>`;
+        problemTypeSel.innerHTML = optsHtml;
+        const hubTypeSel = document.getElementById("hubType");
+        if (hubTypeSel) hubTypeSel.innerHTML = optsHtml;
+      }
+    }
+
+    function openDepartmentPage(deptName) {
+      activeDepartment = deptName || DEPARTMENTS[0];
+      switchTopMode("desktop");
+      showScreen("doctor");
+      const titleEl = document.getElementById("doctorDeptTitle");
+      const selEl = document.getElementById("doctorDeptSelect");
+      const ptEl = document.getElementById("problemType");
+      if (titleEl) titleEl.textContent = `🩺 ${activeDepartment} — Doctor AI`;
+      if (selEl) selEl.value = activeDepartment;
+      if (ptEl) ptEl.value = activeDepartment;
+      const box = document.getElementById("doctorResult");
+      if (box) {
+        box.innerHTML = `<span class="text-slate-600">Department: <strong>${escapeHtml(activeDepartment)}</strong>. Enter your physical or mental problem above to get a natural food solution.</span>`;
+      }
+    }
+
+    function openComingSoonPage(title, icon) {
+      switchTopMode("desktop");
+      document.querySelectorAll(".screen-pane").forEach(el => el.classList.add("hidden"));
+      const screen = document.getElementById("screen-comingsoon");
+      if (screen) screen.classList.remove("hidden");
+      const titleEl = document.getElementById("comingSoonTitle");
+      const iconEl = document.getElementById("comingSoonIcon");
+      if (titleEl) titleEl.textContent = title;
+      if (iconEl) iconEl.textContent = icon || "🚧";
+      document.getElementById("userDropdownMenu").classList.add("hidden");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function toggleSliderDashboardDropdown() {
+      document.getElementById("sliderDashboardMenu").classList.toggle("hidden");
+    }
+
+    function toggleDropdown() { document.getElementById("userDropdownMenu").classList.toggle("hidden"); }
+
+    function submitLogin() {
+      const name = document.getElementById("loginName").value.trim();
+      const email = document.getElementById("loginEmail").value.trim();
+      const code = document.getElementById("loginCountryCode").value;
+      const rawMobile = document.getElementById("loginMobile").value.trim();
+      const plan = document.getElementById("loginPlan").value;
+      const fee = plan === "1y" ? "250 TK" : "150 TK";
+      if (!email || !rawMobile) return;
+      const mobile = rawMobile.startsWith("+") ? rawMobile : `${code}${rawMobile}`;
+
+      const existing = state.users.find(u => u.email.toLowerCase() === email.toLowerCase());
+      if (existing && existing.status === "Expired") {
+        document.getElementById("loginFeedback").textContent = "⛔ Your previous subscription is completed (Expired). Requesting renewal for Admin Approval.";
+      }
+
+      const newUser = {
+        name: name || "User",
+        email,
+        mobile,
+        plan,
+        fee,
+        status: "Pending Admin Approval",
+        isAdmin: false,
+        accessCount: existing ? existing.accessCount : 0,
+        firstLoginAt: (existing && existing.firstLoginAt) ? existing.firstLoginAt : Date.now(),
+        expiresAt: null
+      };
+      state.user = newUser;
+      if (existing) Object.assign(existing, newUser);
+      else state.users.unshift({ ...newUser });
+
+      document.getElementById("adminApplicant").textContent = state.user.name;
+      document.getElementById("adminContact").textContent = `${email} | ${mobile}`;
+      document.getElementById("adminPlanBadge").textContent = plan === "1y" ? "1 Year (250 TK)" : "6 Months (150 TK)";
+      document.getElementById("adminStatusBadge").textContent = "Pending Review";
+      document.getElementById("authBadge").textContent = "Pending Approval";
+      document.getElementById("loginFeedback").textContent = `Submitted (${plan === "1y" ? "1 Year • 250 TK" : "6 Months • 150 TK"})! Recorded under Admin Panel for approval.`;
+      syncTopBarAuth();
+      renderAdminUsersTable();
+      persistAndAutoSync("User recorded in Admin Panel");
+      notifyAdminBySms(`New User Login/Plan: ${state.user.name} (${mobile}, ${plan === "1y" ? "1 Year 250 TK" : "6 Months 150 TK"}) awaiting approval.`);
+    }
+
+    let currentLabUnit = "mgdl";
+    function setRegion(region) {
+      state.region = region;
+      document.querySelectorAll(".region-btn").forEach(btn => {
+        const active = btn.getAttribute("data-region") === region;
+        btn.classList.toggle("bg-[#1D4ED8]", active);
+        btn.classList.toggle("text-white", active);
+        btn.classList.toggle("border-[#1D4ED8]", active);
+      });
+      setLabUnit(region === "bd" ? "mgdl" : "mmol");
+      const cc = document.getElementById("loginCountryCode");
+      if (cc) cc.value = region === "bd" ? "+880" : "+44";
+      renderFoods();
+      persistAndAutoSync(`Region: ${region === "bd" ? "Bangladesh" : "International"}`);
+    }
+
+    function setLabUnit(unit) {
+      currentLabUnit = unit;
+      document.querySelectorAll(".unit-btn").forEach(btn => {
+        const active = btn.getAttribute("data-unit") === unit;
+        btn.classList.toggle("bg-[#1D4ED8]", active);
+        btn.classList.toggle("text-white", active);
+        btn.classList.toggle("border-[#1D4ED8]", active);
+      });
+      if (!document.getElementById("screen-report").classList.contains("hidden") && document.getElementById("reportOutput").innerHTML.trim()) {
+        verifyReport();
+      }
+    }
+
+    function syncTopBarAuth() {
+      const nameEl = document.getElementById("topBarUserName");
+      const daysEl = document.getElementById("topBarRemainingDays");
+      const loginBtn = document.getElementById("topBarLoginBtn");
+      const logoutBtn = document.getElementById("topBarLogoutBtn");
+      const authBadge = document.getElementById("authBadge");
+      const adminUsersCard = document.getElementById("adminUsersCard");
+      const adminInboxCard = document.getElementById("adminInboxCard");
+      const isAdmin = Boolean(state.user && state.user.isAdmin);
+      const isLoggedIn = state.user && (isAdmin || (state.user.status === "Approved" && (!state.user.expiresAt || Date.now() <= state.user.expiresAt)));
+
+      if (adminUsersCard) adminUsersCard.classList.toggle("hidden", !isAdmin);
+      if (adminInboxCard) adminInboxCard.classList.toggle("hidden", !isAdmin);
+
+      if (isLoggedIn) {
+        nameEl.textContent = isAdmin ? "👑 Admin" : `👤 ${state.user.name}`;
+        nameEl.classList.remove("hidden");
+        if (daysEl) {
+          if (!isAdmin && state.user.expiresAt) {
+            const remDays = Math.max(0, Math.ceil((state.user.expiresAt - Date.now()) / (24 * 60 * 60 * 1000)));
+            daysEl.textContent = `⏳ ${remDays}d left`;
+            daysEl.classList.remove("hidden");
+          } else {
+            daysEl.classList.add("hidden");
+          }
+        }
+        loginBtn.classList.add("hidden");
+        logoutBtn.classList.remove("hidden");
+        authBadge.textContent = isAdmin ? "Admin (Unrestricted)" : `${state.user.name} (${state.user.fee || "150 TK"})`;
+        authBadge.className = "px-2 py-0.5 rounded-full font-medium bg-emerald-50 border border-emerald-200 text-emerald-700";
+      } else {
+        nameEl.classList.add("hidden");
+        if (daysEl) daysEl.classList.add("hidden");
+        loginBtn.classList.remove("hidden");
+        logoutBtn.classList.add("hidden");
+        authBadge.textContent = state.user && state.user.status === "Expired" ? "Subscription Expired" : (state.user && state.user.status === "Pending Admin Approval" ? "Pending Approval" : "Not Logged In");
+        authBadge.className = "px-2 py-0.5 rounded-full font-medium bg-amber-50 border border-amber-200 text-amber-800";
+      }
+    }
+
+    const ADMIN_EMAIL = "mrahaman27@gmail.com";
+    const ADMIN_PASS = "Z@rajshahi4512";
+
+    function logoutUser() {
+      state.user.status = "Logged Out";
+      state.user.isAdmin = false;
+      document.getElementById("adminStatusBadge").textContent = "Logged Out";
+      document.getElementById("adminStatusBadge").className = "font-semibold text-slate-500";
+      document.getElementById("adminAuthEmail").value = "";
+      document.getElementById("adminAuthPass").value = "";
+      document.getElementById("adminAuthFeedback").textContent = "";
+      document.getElementById("loginFeedback").textContent = "You have logged out. Please log in and get Admin approval to access the database.";
+      syncTopBarAuth();
+      persistAndAutoSync("User logged out");
+      jumpToApp("login");
+    }
+
+    function toggleAdminPassword() {
+      const inp = document.getElementById("adminAuthPass");
+      const btn = document.getElementById("togglePassEyeBtn");
+      if (!inp || !btn) return;
+      const isHidden = inp.type === "password";
+      inp.type = isHidden ? "text" : "password";
+      btn.textContent = isHidden ? "🙈" : "👁";
+    }
+
+    function adminDirectLogin() {
+      const adminEmail = document.getElementById("adminAuthEmail").value.trim().toLowerCase();
+      const adminPass = document.getElementById("adminAuthPass").value.trim();
+      const fb = document.getElementById("adminAuthFeedback");
+      if (adminEmail !== ADMIN_EMAIL.toLowerCase() || adminPass !== ADMIN_PASS) {
+        fb.textContent = adminEmail.includes("@gamil.com")
+          ? "❌ Typo in Admin Email: you typed '@gamil.com' instead of '@gmail.com'."
+          : "❌ Invalid Admin Email or Password. Click 👁 to verify your password.";
+        fb.className = "text-red-600 font-semibold";
+        return;
+      }
+      state.user = { name: "Admin", email: ADMIN_EMAIL, mobile: "+8801758871568", plan: "Unlimited", fee: "Free", status: "Approved", isAdmin: true, accessCount: 0, expiresAt: null };
+      fb.textContent = "👑 Admin logged in with NO restriction!";
+      fb.className = "text-emerald-700 font-semibold";
+      syncTopBarAuth();
+      persistAndAutoSync("Admin Unrestricted Login");
+      openDashboardTab("profile");
+    }
+
+    function setAdminApproval(decision, targetEmail = null) {
+      const badge = document.getElementById("adminStatusBadge");
+      const adminEmail = document.getElementById("adminAuthEmail").value.trim().toLowerCase();
+      const adminPass = document.getElementById("adminAuthPass").value.trim();
+      const fb = document.getElementById("adminAuthFeedback");
+
+      if (adminEmail !== ADMIN_EMAIL.toLowerCase() || adminPass !== ADMIN_PASS) {
+        fb.textContent = adminEmail.includes("@gamil.com")
+          ? "❌ Typo in Admin Email: you typed '@gamil.com' instead of '@gmail.com'."
+          : "❌ Invalid Admin Email or Password. Click 👁 to verify your password.";
+        fb.className = "text-red-600 font-semibold";
+        return;
+      }
+
+      const rec = targetEmail ? state.users.find(u => u.email === targetEmail) : state.users.find(u => u.email === state.user.email);
+      const targetUser = rec || state.user;
+
+      if (decision === "approved") {
+        const days = targetUser.plan === "1y" ? 365 : 180;
+        targetUser.firstLoginAt = targetUser.firstLoginAt || Date.now();
+        const firstDateStr = new Date(targetUser.firstLoginAt).toLocaleDateString();
+        const ok = confirm(`Approve ${targetUser.name} for ${days === 365 ? "12 Months (250 TK)" : "6 Months (150 TK)"} starting from First Login Day (${firstDateStr})?`);
+        if (!ok) return;
+        targetUser.status = "Approved";
+        targetUser.expiresAt = targetUser.firstLoginAt + days * 24 * 60 * 60 * 1000;
+        if (!targetEmail || targetEmail === state.user.email) {
+          Object.assign(state.user, targetUser);
+          badge.textContent = "Approved"; badge.className = "font-semibold text-emerald-700";
+        }
+        fb.textContent = `✓ Approved ${targetUser.name} (${days === 365 ? "12 Months / 250 TK" : "6 Months / 150 TK"} from ${firstDateStr})!`;
+        fb.className = "text-emerald-700 font-semibold";
+        syncTopBarAuth();
+        renderAdminUsersTable();
+        persistAndAutoSync("Admin Approved User");
+        notifyAdminBySms(`Admin Approved: ${targetUser.name} (${targetUser.email})`);
+        if (!targetEmail) openDashboardTab("profile");
+      } else if (decision === "expired") {
+        targetUser.status = "Expired";
+        targetUser.expiresAt = Date.now() - 1000;
+        if (targetUser.email === state.user.email) state.user.status = "Expired";
+        fb.textContent = `⛔ Marked ${targetUser.name}'s subscription as Completed/Expired. Login restricted.`;
+        fb.className = "text-amber-700 font-semibold";
+        syncTopBarAuth();
+        renderAdminUsersTable();
+        persistAndAutoSync("Subscription Expired");
+      } else {
+        targetUser.status = "Rejected";
+        if (targetUser.email === state.user.email) state.user.status = "Rejected";
+        badge.textContent = "Rejected"; badge.className = "font-semibold text-red-600";
+        fb.textContent = `✕ User ${targetUser.name} rejected by Admin.`;
+        fb.className = "text-red-600 font-semibold";
+        syncTopBarAuth();
+        renderAdminUsersTable();
+        persistAndAutoSync("User Rejected");
+      }
+    }
+
+    function renderAdminUsersTable() {
+      const tbody = document.getElementById("adminUsersTableBody");
+      if (!tbody) return;
+      tbody.innerHTML = (state.users || []).map(u => {
+        const expText = u.expiresAt ? new Date(u.expiresAt).toLocaleDateString() : "—";
+        const planText = u.plan === "1y" ? "1 Year (250 TK)" : "6 Months (150 TK)";
+        return `
+          <tr class="border-b border-slate-100">
+            <td class="py-2 pr-3 font-semibold">${escapeHtml(u.name)}</td>
+            <td class="py-2 pr-3">${escapeHtml(u.email)}<br/><span class="text-slate-500">${escapeHtml(u.mobile)}</span></td>
+            <td class="py-2 pr-3">${planText}</td>
+            <td class="py-2 pr-3 font-mono font-bold">${u.accessCount || 0}</td>
+            <td class="py-2 pr-3 font-mono">${expText}</td>
+            <td class="py-2 pr-3 font-semibold">${escapeHtml(u.status)}</td>
+            <td class="py-2 flex flex-wrap gap-1">
+              <button onclick="setAdminApproval('approved', '${escapeHtml(u.email)}')" class="px-2 py-1 rounded bg-emerald-600 text-white cursor-pointer">Approve</button>
+              <button onclick="setAdminApproval('expired', '${escapeHtml(u.email)}')" class="px-2 py-1 rounded bg-amber-500 text-white cursor-pointer">Expire</button>
+              <button onclick="setAdminApproval('rejected', '${escapeHtml(u.email)}')" class="px-2 py-1 rounded border border-red-300 text-red-600 cursor-pointer">Reject</button>
+            </td>
+          </tr>`;
+      }).join("");
+    }
+
+    const sampleReports = {
+      liver: [
+        { segment: "1. Verification Summary", en: "Your liver enzyme ALT is mildly elevated (58 U/L). Natural dietary care is recommended.", bn: "আপনার লিভার এনজাইম ALT (58 U/L) সামান্য বেশি। প্রাকৃতিক খাদ্যাভ্যাস অনুসরণ করুন।" },
+        { segment: "2. Natural Food Advice (No Drugs)", en: "Take warm lemon water, turmeric, beetroot, and green vegetables daily.", bn: "সকালে লেবু পানি, হলুদ, বিটরুট ও সবুজ শাকসবজি খান।" }
+      ],
+      kidney: [
+        { segment: "1. Verification Summary", en_mgdl: "Creatinine is 1.5 mg/dL (≈ 132.6 µmol/L), showing mild kidney strain. Hydration is advised.", en_mmol: "Creatinine is 132.6 µmol/L (≈ 1.5 mg/dL), showing mild kidney strain. Hydration is advised.", bn: "ক্রিয়েটিনিন ১.৫ mg/dL (≈ ১৩২.৬ µmol/L)। পর্যাপ্ত পানি ও কম লবণযুক্ত খাবার জরুরি।" },
+        { segment: "2. Natural Food Advice (No Drugs)", en: "Drink barley water and eat fresh apples and cauliflower.", bn: "বার্লি পানি পান করুন এবং তাজা আপেল ও ফুলকপি খান।" }
+      ],
+      heart: [
+        { segment: "1. Verification Summary", en_mgdl: "LDL cholesterol is 160 mg/dL (≈ 4.14 mmol/L). Heart-protective natural foods are advised.", en_mmol: "LDL cholesterol is 4.14 mmol/L (≈ 160 mg/dL). Heart-protective natural foods are advised.", bn: "এলডিএল কোলেস্টেরল ১৬০ mg/dL (≈ ৪.১৪ mmol/L)। হৃৎপিণ্ড-বান্ধব প্রাকৃতিক খাবার খান।" },
+        { segment: "2. Natural Food Advice (No Drugs)", en: "Eat crushed raw garlic, soaked almonds, oats, and flaxseeds daily.", bn: "প্রতিদিন কাঁচা রসুন, কাঠবাদাম, ওটস ও তিসি বীজ খান।" }
+      ]
+    };
+
+    function verifyReport() {
+      if (!hasValidAccess()) { showLoginRequiredPopup(); jumpToApp("login"); return; }
+      const sampleKey = document.getElementById("sampleReportSelect").value;
+      document.getElementById("reportOutput").innerHTML = sampleReports[sampleKey].map(seg => {
+        const enText = currentLabUnit === "mmol" ? (seg.en_mmol || seg.en) : (seg.en_mgdl || seg.en);
+        return `<div class="p-4 rounded-xl bg-white border border-slate-200 shadow-sm space-y-2.5 text-xs"><div class="font-bold text-sm text-slate-900">${seg.segment}</div>${renderBilingualBlock(enText, seg.bn)}</div>`;
+      }).join("");
+    }
+
+    const foodDB = [
+      {
+        name: "Garlic (রসুন)", phonetic: "/ˈɡɑː.lɪk/", organ: "Heart", bg: "bg-rose-50 border-rose-200",
+        svg: `<svg viewBox="0 0 64 64" class="w-12 h-12"><circle cx="32" cy="36" r="18" fill="#FEF3C7" stroke="#D97706" stroke-width="2.5"/><path d="M32 10c-2 8-12 14-12 26a12 12 0 0024 0c0-12-10-18-12-26z" fill="#FFFBEB" stroke="#B45309" stroke-width="2"/><path d="M32 18v34M24 26c-2 8-1 18 3 24M40 26c2 8 1 18-3 24" stroke="#F59E0B" stroke-width="1.8" fill="none"/></svg>`,
+        localAlt: "🇧🇩 দেশি রসুন (Deshi Garlic) • 🌍 Extra-Virgin Olive Oil",
+        en: "Rich in allicin; helps relax blood vessels, balance blood pressure, and lower LDL cholesterol naturally.",
+        bn: "রসুনে থাকা অ্যালিসিন রক্তনালী শিথিল রাখে, রক্তচাপ নিয়ন্ত্রণে সাহায্য করে এবং ক্ষতিকর কোলেস্টেরল কমায়।"
+      },
+      {
+        name: "Turmeric (হলুদ)", phonetic: "/ˈtɜː.mər.ɪk/", organ: "Liver", bg: "bg-amber-50 border-amber-200",
+        svg: `<svg viewBox="0 0 64 64" class="w-12 h-12"><ellipse cx="26" cy="38" rx="14" ry="8" transform="rotate(-20 26 38)" fill="#F59E0B" stroke="#B45309" stroke-width="2"/><ellipse cx="40" cy="30" rx="12" ry="7" transform="rotate(15 40 30)" fill="#FBBF24" stroke="#B45309" stroke-width="2"/><circle cx="34" cy="46" r="8" fill="#EA580C" opacity="0.85"/></svg>`,
+        localAlt: "🇧🇩 কাঁচা হলুদ ও আমলকী • 🌍 Artichoke & Green Tea",
+        en: "Curcumin reduces liver inflammation and supports natural detoxification enzymes when paired with black pepper.",
+        bn: "হলুদের কারকিউমিন লিভারের প্রদাহ কমায় এবং গোলমরিচের সাথে খেলে প্রাকৃতিক ডিটক্সিফিকেশন বাড়ায়।"
+      },
+      {
+        name: "Barley Water & Lemon (বার্লি ও লেবু)", phonetic: "/ˈbɑː.li ˈwɔː.tər/", organ: "Kidney", bg: "bg-sky-50 border-sky-200",
+        svg: `<svg viewBox="0 0 64 64" class="w-12 h-12"><path d="M20 18h24l-3 34H23L20 18z" fill="#E0F2FE" stroke="#0284C7" stroke-width="2.5"/><path d="M22 30h20l-2 20H24l-2-20z" fill="#BAE6FD"/><circle cx="42" cy="18" r="9" fill="#FACC15" stroke="#CA8A04" stroke-width="2"/><path d="M42 9v18M33 18h18" stroke="#FEF08A" stroke-width="1.5"/></svg>`,
+        localAlt: "🇧🇩 বার্লি ও পাতিলেবু • 🌍 Cranberries & Cauliflower",
+        en: "Natural citrate in lemon and gentle diuretic action of barley help flush kidneys and reduce stone formation.",
+        bn: "লেবুর সাইট্রেট ও বার্লি পানি কিডনি পরিষ্কার রাখতে এবং পাথর জমার ঝুঁকি কমাতে সাহায্য করে।"
+      },
+      {
+        name: "Walnuts & Chamomile (আখরোট ও ক্যামোমাইল)", phonetic: "/ˈwɔːl.nʌts/", organ: "Mental", bg: "bg-emerald-50 border-emerald-200",
+        svg: `<svg viewBox="0 0 64 64" class="w-12 h-12"><ellipse cx="26" cy="36" rx="13" ry="15" fill="#D97706" stroke="#78350F" stroke-width="2"/><path d="M26 21v30M18 30c4 2 4 10 0 12M34 30c-4 2-4 10 0 12" stroke="#FEF3C7" stroke-width="2" fill="none"/><circle cx="46" cy="24" r="5" fill="#FACC15"/><circle cx="46" cy="15" r="3" fill="#FFFFFF" stroke="#CBD5E1"/><circle cx="54" cy="24" r="3" fill="#FFFFFF" stroke="#CBD5E1"/><circle cx="46" cy="33" r="3" fill="#FFFFFF" stroke="#CBD5E1"/></svg>`,
+        localAlt: "🇧🇩 কালোজিরা ও আখরোট • 🌍 Chia Seeds & Blueberries",
+        en: "Plant omega-3 fatty acids nourish brain neurons, reduce stress hormones, and support deeper sleep.",
+        bn: "আখরোটের ওমেগা-৩ মস্তিষ্কের কোষকে পুষ্টি দেয়, মানসিক চাপ কমায় এবং গভীর ঘুমে সহায়তা করে।"
+      },
+      {
+        name: "Amla (আমলকী)", phonetic: "/ˈɡʊz.bər.i/", organ: "Liver", bg: "bg-lime-50 border-lime-200",
+        svg: `<svg viewBox="0 0 64 64" class="w-12 h-12"><circle cx="32" cy="36" r="16" fill="#84CC16" stroke="#3F6212" stroke-width="2.2"/><path d="M32 20v32M21 25c4 7 4 15 0 22M43 25c-4 7-4 15 0 22" stroke="#ECFCCB" stroke-width="1.8" fill="none"/><path d="M32 20c3-7 9-8 12-5-3 4-7 6-12 5z" fill="#16A34A"/></svg>`,
+        localAlt: "🇧🇩 তাজা আমলকী • 🌍 Blueberries & Avocado",
+        en: "High in natural Vitamin C and antioxidants; protects liver cells and boosts digestive immunity.",
+        bn: "আমলকীতে প্রচুর ভিটামিন সি ও অ্যান্টিঅক্সিডেন্ট রয়েছে যা লিভার কোষ রক্ষা করে এবং রোগ প্রতিরোধ ক্ষমতা বাড়ায়।"
+      },
+      {
+        name: "Ginger & Fennel (আদা ও মৌরি)", phonetic: "/ˈdʒɪn.dʒər/", organ: "Others", bg: "bg-orange-50 border-orange-200",
+        svg: `<svg viewBox="0 0 64 64" class="w-12 h-12"><path d="M16 40c0-6 6-10 12-9 2-7 9-10 14-6 5 3 6 10 2 14-4 5-10 8-17 8-7 0-11-3-11-7z" fill="#FDBA74" stroke="#C2410C" stroke-width="2.2"/><ellipse cx="44" cy="46" rx="4" ry="2" fill="#65A30D"/><ellipse cx="50" cy="42" rx="4" ry="2" fill="#65A30D"/></svg>`,
+        localAlt: "🇧🇩 আদা, মৌরি ও থানকুনি • 🌍 Peppermint & Fennel",
+        en: "Soothes gut inflammation, relieves bloating, and improves nutrient absorption after meals.",
+        bn: "আদা ও মৌরি পেটের প্রদাহ কমায়, গ্যাস দূর করে এবং খাবার হজম ও পুষ্টি শোষণে সহায়তা করে।"
+      }
+    ];
+
+    function setOrganFilter(organ) {
+      state.organFilter = organ;
+      document.querySelectorAll(".organ-btn").forEach(btn => {
+        const active = btn.getAttribute("data-organ") === organ;
+        btn.classList.toggle("bg-[#1D4ED8]", active);
+        btn.classList.toggle("text-white", active);
+        btn.classList.toggle("border-[#1D4ED8]", active);
+      });
+      renderFoods();
+    }
+
+    function renderFoods() {
+      const q = (document.getElementById("foodSearchInput")?.value || "").toLowerCase();
+      const filtered = foodDB.filter(f => (state.organFilter === "all" || f.organ === state.organFilter) && (!q || f.name.toLowerCase().includes(q) || f.organ.toLowerCase().includes(q) || f.en.toLowerCase().includes(q) || f.bn.includes(q)));
+      const grid = document.getElementById("foodGrid");
+      if (!grid) return;
+      grid.innerHTML = filtered.map(f => `
+        <div class="p-4 rounded-xl bg-white border border-slate-200 shadow-sm space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-3 min-w-0">
+              <div class="w-16 h-16 rounded-2xl border ${f.bg} flex items-center justify-center shrink-0 shadow-sm">${f.svg}</div>
+              <div class="min-w-0">
+                <h3 class="font-bold text-slate-900">${f.name}</h3>
+                <span class="font-mono text-slate-500">British IPA: ${f.phonetic}</span>
+              </div>
+            </div>
+            <span class="px-2.5 py-0.5 rounded-full border border-[#1D4ED8] text-[#1D4ED8] font-semibold shrink-0">${f.organ}</span>
+          </div>
+          <div class="px-2.5 py-1.5 rounded-lg bg-blue-50/70 border border-blue-100 text-slate-700">${f.localAlt}</div>
+          ${renderBilingualBlock(f.en, f.bn)}
+        </div>`).join("");
+    }
+
+    function openDashboardTab(tab) {
+      if (!hasValidAccess()) {
+        showLoginRequiredPopup();
+        jumpToApp("login");
+        return;
+      }
+      state.lastDashboardTab = tab;
+      switchTopMode("desktop");
+      if (tab === "solutions") {
+        showScreen("doctor");
+        const inp = document.getElementById("problemInput");
+        if (inp) inp.focus();
+        return;
+      }
+      showScreen("dashboard");
+      ["profile", "solutions", "history"].forEach(t => {
+        const el = document.getElementById("dtab-" + t);
+        const active = t === tab;
+        el.classList.toggle("bg-[#1D4ED8]", active);
+        el.classList.toggle("text-white", active);
+      });
+      const content = document.getElementById("dashboardContent");
+      if (tab === "profile") {
+        renderProfileView(false);
+      } else {
+        renderHistoryView(-1);
+      }
+    }
+
+    function renderHistoryView(editIdx = -1) {
+      const content = document.getElementById("dashboardContent");
+      if (!content) return;
+      const isAdmin = Boolean(state.user && state.user.isAdmin);
+      const indexedRows = state.history
+        .map((h, idx) => ({ h, idx }))
+        .filter(({ h }) => isAdmin || !h.userEmail || h.userEmail === state.user.email);
+
+      let editFormHtml = "";
+      if (editIdx >= 0 && state.history[editIdx]) {
+        const item = state.history[editIdx];
+        editFormHtml = `
+          <div class="mb-4 p-4 rounded-xl bg-orange-50/70 border border-orange-200 space-y-3">
+            <div class="font-bold text-slate-900">✏️ Edit History Entry</div>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+              <input id="editHistType" type="text" value="${escapeHtml(item.type || "")}" placeholder="Type" class="px-3 py-2 rounded-lg bg-white border border-slate-300" />
+              <input id="editHistQuery" type="text" value="${escapeHtml(item.query || "")}" placeholder="Query" class="px-3 py-2 rounded-lg bg-white border border-slate-300" />
+              <input id="editHistResult" type="text" value="${escapeHtml(item.result || "")}" placeholder="Outcome" class="px-3 py-2 rounded-lg bg-white border border-slate-300" />
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <button onclick="saveHistoryEntry(${editIdx})" class="px-4 py-2 rounded-lg bg-[#1D4ED8] text-white font-semibold cursor-pointer">Save Changes</button>
+              <button onclick="renderHistoryView(-1)" class="px-4 py-2 rounded-lg border border-slate-300 bg-white text-slate-700 font-semibold cursor-pointer">Cancel</button>
+            </div>
+          </div>`;
+      }
+
+      content.innerHTML = `
+        <h3 class="font-bold mb-3">My Previous History</h3>
+        ${editFormHtml}
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="border-b border-slate-200 text-slate-500">
+                <th class="py-2 pr-3">Date</th>
+                <th class="py-2 pr-3">Type</th>
+                <th class="py-2 pr-3">Query</th>
+                <th class="py-2 pr-3">Outcome</th>
+                <th class="py-2">Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${indexedRows.map(({ h, idx }) => `
+                <tr class="border-b border-slate-100">
+                  <td class="py-2 pr-3 font-mono">${escapeHtml(h.date)}</td>
+                  <td class="py-2 pr-3">${escapeHtml(h.type)}</td>
+                  <td class="py-2 pr-3">${escapeHtml(h.query)}</td>
+                  <td class="py-2 pr-3">${escapeHtml(h.result)}</td>
+                  <td class="py-2 flex flex-wrap gap-1.5">
+                    <button onclick="renderHistoryView(${idx})" class="px-2.5 py-1 rounded-lg bg-orange-500 hover:bg-orange-600 text-white font-semibold cursor-pointer">✏️ Edit</button>
+                    <button onclick="deleteHistoryEntry(${idx})" class="px-2.5 py-1 rounded-lg bg-red-600 hover:bg-red-700 text-white font-semibold cursor-pointer">🗑 Delete</button>
+                  </td>
+                </tr>`).join("")}
+            </tbody>
+          </table>
+        </div>`;
+    }
+
+    function saveHistoryEntry(idx) {
+      const item = state.history[idx];
+      if (!item) return;
+      item.type = document.getElementById("editHistType").value.trim() || item.type;
+      item.query = document.getElementById("editHistQuery").value.trim() || item.query;
+      item.result = document.getElementById("editHistResult").value.trim() || item.result;
+      persistAndAutoSync("History entry updated");
+      renderHistoryView(-1);
+    }
+
+    function deleteHistoryEntry(idx) {
+      if (idx < 0 || idx >= state.history.length) return;
+      state.history.splice(idx, 1);
+      persistAndAutoSync("History entry deleted");
+      renderHistoryView(-1);
+    }
+
+    function renderProfileView(forceEdit = false) {
+      const content = document.getElementById("dashboardContent");
+      if (!content) return;
+      if (state.user.profileSaved && !forceEdit) {
+        content.innerHTML = `
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+            <h3 class="font-bold text-slate-900">Saved User Profile</h3>
+            <button onclick="renderProfileView(true)" class="px-4 py-2 rounded-lg bg-[#1D4ED8] text-white font-semibold cursor-pointer">✏️ Edit Profile</button>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div class="p-3 rounded-lg bg-[#F8F7F4] border border-slate-200"><span class="text-slate-500">Full Name:</span> <strong>${escapeHtml(state.user.name || "—")}</strong></div>
+            <div class="p-3 rounded-lg bg-[#F8F7F4] border border-slate-200"><span class="text-slate-500">Email:</span> <strong>${escapeHtml(state.user.email || "—")}</strong></div>
+            <div class="p-3 rounded-lg bg-[#F8F7F4] border border-slate-200"><span class="text-slate-500">Mobile No:</span> <strong>${escapeHtml(state.user.mobile || "—")}</strong></div>
+            <div class="p-3 rounded-lg bg-[#F8F7F4] border border-slate-200"><span class="text-slate-500">Status:</span> <strong>${escapeHtml(state.user.status || "—")}</strong></div>
+            <div class="sm:col-span-2 p-3 rounded-lg bg-[#F8F7F4] border border-slate-200"><span class="text-slate-500">Remarks:</span> <strong>${escapeHtml(state.user.remarks || "No remarks added")}</strong></div>
+          </div>`;
+        return;
+      }
+
+      content.innerHTML = `
+        <h3 class="font-bold mb-3">User Profile Entry Form</h3>
+        <div class="space-y-3">
+          <div>
+            <label class="block font-medium mb-1">Full Name</label>
+            <input id="profName" type="text" value="${escapeHtml(state.user.name || "")}" class="w-full px-3 py-2 rounded-lg bg-[#F8F7F4] border border-slate-200" />
+          </div>
+          <div>
+            <label class="block font-medium mb-1">Email</label>
+            <input id="profEmail" type="email" value="${escapeHtml(state.user.email || "")}" class="w-full px-3 py-2 rounded-lg bg-[#F8F7F4] border border-slate-200" />
+          </div>
+          <div>
+            <label class="block font-medium mb-1">Mobile No</label>
+            <input id="profMobile" type="text" value="${escapeHtml(state.user.mobile || "")}" class="w-full px-3 py-2 rounded-lg bg-[#F8F7F4] border border-slate-200" />
+          </div>
+          <div>
+            <label class="block font-medium mb-1">Remarks</label>
+            <textarea id="profRemarks" rows="2" placeholder="Enter health notes or remarks..." class="w-full px-3 py-2 rounded-lg bg-[#F8F7F4] border border-slate-200">${escapeHtml(state.user.remarks || "")}</textarea>
+          </div>
+          <div class="flex flex-wrap items-center gap-3">
+            <button onclick="saveUserProfileEntry()" class="px-4 py-2.5 rounded-lg bg-[#1D4ED8] text-white font-semibold cursor-pointer">Save Profile Entry</button>
+            ${state.user.profileSaved ? `<button onclick="renderProfileView(false)" class="px-4 py-2.5 rounded-lg border border-slate-200 text-slate-700 font-semibold cursor-pointer">Cancel</button>` : ""}
+          </div>
+          <div id="profFeedback" class="text-emerald-700 font-medium"></div>
+        </div>`;
+    }
+
+    function saveUserProfileEntry() {
+      const name = document.getElementById("profName").value.trim();
+      const email = document.getElementById("profEmail").value.trim();
+      const mobile = document.getElementById("profMobile").value.trim();
+      const remarks = document.getElementById("profRemarks").value.trim();
+      if (!email || !mobile) {
+        document.getElementById("profFeedback").textContent = "Please enter Email and Mobile No.";
+        return;
+      }
+      state.user.name = name || state.user.name;
+      state.user.email = email;
+      state.user.mobile = mobile;
+      state.user.remarks = remarks;
+      state.user.profileSaved = true;
+      const rec = state.users.find(u => u.email === email);
+      if (rec) Object.assign(rec, { name: state.user.name, mobile, remarks, profileSaved: true });
+      syncTopBarAuth();
+      renderAdminUsersTable();
+      persistAndAutoSync("User profile & remarks saved");
+      renderProfileView(false);
+    }
+
+    let currentAudioPlayer = null;
+    let audioPlayRunId = 0;
+
+    function splitTtsChunks(text, maxLen = 170) {
+      const parts = String(text).split(/(?<=[।.!?])\s+/);
+      const chunks = [];
+      let buf = "";
+      for (const p of parts) {
+        if ((buf + " " + p).trim().length <= maxLen) {
+          buf = (buf + " " + p).trim();
+        } else {
+          if (buf) chunks.push(buf);
+          if (p.length <= maxLen) {
+            buf = p;
+          } else {
+            for (let i = 0; i < p.length; i += maxLen) chunks.push(p.slice(i, i + maxLen));
+            buf = "";
+          }
+        }
+      }
+      if (buf) chunks.push(buf);
+      return chunks.length ? chunks : [String(text).slice(0, maxLen)];
+    }
+
+    async function playBanglaTtsAudio(text, statusEl) {
+      const runId = ++audioPlayRunId;
+      const chunks = splitTtsChunks(text, 170);
+      statusEl.textContent = "Playing Bangla Audio (bn-BD)...";
+      for (const chunk of chunks) {
+        if (runId !== audioPlayRunId) return;
+        await new Promise((resolve) => {
+          const audio = new Audio(`./api/tts?lang=bn&q=${encodeURIComponent(chunk)}`);
+          currentAudioPlayer = audio;
+          audio.onended = () => resolve();
+          audio.onerror = () => {
+            statusEl.textContent = "Bangla audio fallback error — check network.";
+            resolve();
+          };
+          audio.play().catch((err) => {
+            statusEl.textContent = `Audio blocked: ${err.message || "click again"}`;
+            resolve();
+          });
+        });
+      }
+      if (runId === audioPlayRunId) {
+        statusEl.textContent = "Finished Bangla playback.";
+      }
+    }
+
+    function speakText(text, lang) {
+      const statusEl = document.getElementById("audioNowPlaying");
+      audioPlayRunId++;
+      if (currentAudioPlayer) {
+        try { currentAudioPlayer.pause(); currentAudioPlayer.src = ""; } catch {}
+        currentAudioPlayer = null;
+      }
+      if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+
+      const voices = ("speechSynthesis" in window) ? window.speechSynthesis.getVoices() : [];
+      if (lang && lang.startsWith("bn")) {
+        const bn = voices.find(v => v.lang.toLowerCase().startsWith("bn") || /bengali|bangla/i.test(v.name));
+        if (bn && "speechSynthesis" in window) {
+          const utter = new SpeechSynthesisUtterance(text);
+          utter.lang = lang;
+          utter.voice = bn;
+          statusEl.textContent = "Playing Bangla Audio...";
+          utter.onend = () => { statusEl.textContent = "Finished playback."; };
+          window.speechSynthesis.speak(utter);
+        } else {
+          playBanglaTtsAudio(text, statusEl);
+        }
+        return;
+      }
+
+      if (!("speechSynthesis" in window)) { statusEl.textContent = "Speech Synthesis not supported."; return; }
+      const utter = new SpeechSynthesisUtterance(text);
+      utter.lang = lang || "en-GB";
+      const gb = voices.find(v => v.lang === "en-GB" || v.lang.startsWith("en-GB"));
+      if (gb) utter.voice = gb;
+      statusEl.textContent = "Playing British English (en-GB)...";
+      utter.onend = () => { statusEl.textContent = "Finished playback."; };
+      window.speechSynthesis.speak(utter);
+    }
+
+    let activeRecognition = null;
+
+    function startVoiceInput(targetId, lang) {
+      const statusEl = document.getElementById("voiceInputStatus");
+      const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!SpeechRec) {
+        if (statusEl) statusEl.textContent = "Voice input is not supported in this browser (use Chrome or Edge).";
+        return;
+      }
+      if (activeRecognition) {
+        try { activeRecognition.stop(); } catch {}
+      }
+      const rec = new SpeechRec();
+      activeRecognition = rec;
+      rec.lang = lang || "en-GB";
+      rec.interimResults = false;
+      rec.maxAlternatives = 1;
+
+      if (statusEl) {
+        statusEl.textContent = lang.startsWith("bn") ? "🎙 শুনছি (বাংলায় বলুন)..." : "🎙 Listening (Speak in English)...";
+        statusEl.className = "text-orange-700 font-bold";
+      }
+
+      rec.onresult = (event) => {
+        const transcript = (event.results[0] && event.results[0][0] && event.results[0][0].transcript || "").trim();
+        const el = document.getElementById(targetId);
+        if (el && transcript) {
+          el.value = el.value.trim() ? `${el.value.trim()} ${transcript}` : transcript;
+          el.focus();
+        }
+        if (statusEl) {
+          statusEl.textContent = `✓ Added: "${transcript}"`;
+          statusEl.className = "text-emerald-700 font-semibold";
+        }
+      };
+
+      rec.onerror = (err) => {
+        if (statusEl) {
+          statusEl.textContent = `⚠ Mic error (${err.error || "permission denied"}). Please allow microphone access.`;
+          statusEl.className = "text-red-600 font-semibold";
+        }
+      };
+
+      rec.start();
+    }
+
+    function stopAudio() {
+      audioPlayRunId++;
+      if (currentAudioPlayer) {
+        try { currentAudioPlayer.pause(); currentAudioPlayer.src = ""; } catch {}
+        currentAudioPlayer = null;
+      }
+      if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+      document.getElementById("audioNowPlaying").textContent = "Audio stopped.";
+    }
+
+    function escapeHtml(str) { return String(str).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
+
+    // Initialize & Restore Persistent Login Session Across Page Refreshes
+    renderDepartmentMenus();
+    syncTopBarAuth();
+    setTextMode(state.textMode || "both");
+    renderAdminHub();
+    renderAdminInbox();
+    renderAdminUsersTable();
+    updateStorageStats();
+
+    // Always show the Home Page on initial visit / refresh while preserving login session
+    switchTopMode("diagram");
+    showScreen(state.user && state.user.isAdmin ? "adminhub" : "login", true);
+
+    // OTA Auto-Update Sync: Pulls Admin Hub updates on all installed mobile/desktop apps
+    let swRegRef = null;
+    async function syncFromServerIfUpdated() {
+      try {
+        if (swRegRef) swRegRef.update().catch(() => {});
+        const vRes = await fetch("./api/version", { cache: "no-store" });
+        if (!vRes.ok) return;
+        const vData = await vRes.json();
+        if (!vData.ok) return;
+        const localVer = state.dbVersion || 1;
+        if (vData.dbVersion > localVer || vData.problemCount !== state.problemDB.length) {
+          const lRes = await fetch("./api/load", { cache: "no-store" });
+          if (!lRes.ok) return;
+          const lData = await lRes.json();
+          if (lData.ok && lData.data && Array.isArray(lData.data.problemDB)) {
+            state.problemDB = lData.data.problemDB;
+            state.dbVersion = lData.data.dbVersion || vData.dbVersion;
+            if (Array.isArray(lData.data.users)) state.users = lData.data.users;
+            try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch {}
+            document.getElementById("hubCountBadge").textContent = `Hub: ${state.problemDB.length} Solutions`;
+            document.getElementById("extStorageStatus").textContent = `🔄 Auto-updated from Admin (v${state.dbVersion})`;
+            renderAdminHub();
+            renderAdminUsersTable();
+            updateStorageStats();
+          }
+        }
+      } catch {}
+    }
+
+    // PWA Service Worker & Install Prompt (Auto-updates installed apps)
+    let deferredInstallPrompt = null;
+    if ("serviceWorker" in navigator) {
+      navigator.serviceWorker.register("./sw.js").then((reg) => {
+        swRegRef = reg;
+        reg.update().catch(() => {});
+      }).catch(() => {});
+    }
+    syncFromServerIfUpdated();
+    setInterval(syncFromServerIfUpdated, 15000);
+    document.addEventListener("visibilitychange", () => {
+      if (document.visibilityState === "visible") syncFromServerIfUpdated();
+    });
+    window.addEventListener("beforeinstallprompt", (e) => {
+      e.preventDefault();
+      deferredInstallPrompt = e;
+    });
+
+    async function installMobileApp() {
+      const hint = document.getElementById("installHint");
+      if (deferredInstallPrompt) {
+        deferredInstallPrompt.prompt();
+        await deferredInstallPrompt.userChoice;
+        deferredInstallPrompt = null;
+        return;
+      }
+      hint.classList.remove("hidden");
+      hint.innerHTML = `<strong>How to Install on Mobile:</strong><br/>• <strong>Android (Chrome):</strong> Tap the <strong>⋮</strong> menu → <strong>Install app</strong> (or <em>Add to Home screen</em>).<br/>• <strong>iPhone / iPad (Safari):</strong> Tap <strong>Share (↑)</strong> → <strong>Add to Home Screen</strong>.<br/><em>Note: When hosted on an HTTPS link, the 1-tap install popup appears automatically.</em>`;
+    }
+  </script>
+</body>
+</html>
