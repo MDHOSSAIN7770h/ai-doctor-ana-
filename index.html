@@ -722,7 +722,8 @@
                   <div>
                     <label class="block font-semibold text-slate-700 mb-1">Subscription Plan</label>
                     <select id="loginPlan" class="w-full px-3.5 py-2.5 rounded-xl bg-[#F8F7F4] border border-slate-300 font-semibold focus:outline-none focus:ring-2 focus:ring-orange-500">
-                      <option value="6m">6 Months Subscription — 150 TK</option>
+                      <option value="1m">1 Month Subscription — BDT 25/</option>
+                      <option value="6m" selected>6 Months Subscription — 150 TK</option>
                       <option value="1y">1 Year Subscription — 250 TK</option>
                     </select>
                   </div>
@@ -774,7 +775,7 @@
             <div id="adminUsersCard" class="hidden p-4 sm:p-5 rounded-xl bg-white border border-slate-200 shadow-sm space-y-3 text-xs">
               <div class="flex flex-wrap items-center justify-between gap-2">
                 <h3 class="text-base font-bold text-slate-900">Recorded Users, Subscriptions &amp; Access Control Count</h3>
-                <span class="px-2.5 py-0.5 rounded-full bg-blue-50 text-[#1D4ED8] font-semibold">6 Months = 150 TK | 1 Year = 250 TK</span>
+                <span class="px-2.5 py-0.5 rounded-full bg-blue-50 text-[#1D4ED8] font-semibold">1 Month = BDT 25/ | 6 Months = 150 TK | 1 Year = 250 TK</span>
               </div>
               <div class="overflow-x-auto">
                 <table class="w-full text-left border-collapse">
@@ -1768,13 +1769,23 @@
 
     function toggleDropdown() { document.getElementById("userDropdownMenu").classList.toggle("hidden"); }
 
+    const PLAN_CATALOG = {
+      "1m": { days: 30, fee: "BDT 25/", label: "1 Month (BDT 25/)", shortLabel: "1 Month • BDT 25/", fullLabel: "1 Month / BDT 25/" },
+      "6m": { days: 180, fee: "150 TK", label: "6 Months (150 TK)", shortLabel: "6 Months • 150 TK", fullLabel: "6 Months / 150 TK" },
+      "1y": { days: 365, fee: "250 TK", label: "1 Year (250 TK)", shortLabel: "1 Year • 250 TK", fullLabel: "1 Year / 250 TK" }
+    };
+    function getPlanInfo(plan) {
+      return PLAN_CATALOG[plan] || PLAN_CATALOG["6m"];
+    }
+
     function submitLogin() {
       const name = document.getElementById("loginName").value.trim();
       const email = document.getElementById("loginEmail").value.trim();
       const code = document.getElementById("loginCountryCode").value;
       const rawMobile = document.getElementById("loginMobile").value.trim();
       const plan = document.getElementById("loginPlan").value;
-      const fee = plan === "1y" ? "250 TK" : "150 TK";
+      const planInfo = getPlanInfo(plan);
+      const fee = planInfo.fee;
       if (!email || !rawMobile) return;
       const mobile = rawMobile.startsWith("+") ? rawMobile : `${code}${rawMobile}`;
 
@@ -1801,14 +1812,14 @@
 
       document.getElementById("adminApplicant").textContent = state.user.name;
       document.getElementById("adminContact").textContent = `${email} | ${mobile}`;
-      document.getElementById("adminPlanBadge").textContent = plan === "1y" ? "1 Year (250 TK)" : "6 Months (150 TK)";
+      document.getElementById("adminPlanBadge").textContent = planInfo.label;
       document.getElementById("adminStatusBadge").textContent = "Pending Review";
       document.getElementById("authBadge").textContent = "Pending Approval";
-      document.getElementById("loginFeedback").textContent = `Submitted (${plan === "1y" ? "1 Year • 250 TK" : "6 Months • 150 TK"})! Recorded under Admin Panel for approval.`;
+      document.getElementById("loginFeedback").textContent = `Submitted (${planInfo.shortLabel})! Recorded under Admin Panel for approval.`;
       syncTopBarAuth();
       renderAdminUsersTable();
       persistAndAutoSync("User recorded in Admin Panel");
-      notifyAdminBySms(`New User Login/Plan: ${state.user.name} (${mobile}, ${plan === "1y" ? "1 Year 250 TK" : "6 Months 150 TK"}) awaiting approval.`);
+      notifyAdminBySms(`New User Login/Plan: ${state.user.name} (${mobile}, ${planInfo.label}) awaiting approval.`);
     }
 
     let currentLabUnit = "mgdl";
@@ -1946,10 +1957,11 @@
       const targetUser = rec || state.user;
 
       if (decision === "approved") {
-        const days = targetUser.plan === "1y" ? 365 : 180;
+        const planInfo = getPlanInfo(targetUser.plan);
+        const days = planInfo.days;
         targetUser.firstLoginAt = targetUser.firstLoginAt || Date.now();
         const firstDateStr = new Date(targetUser.firstLoginAt).toLocaleDateString();
-        const ok = confirm(`Approve ${targetUser.name} for ${days === 365 ? "12 Months (250 TK)" : "6 Months (150 TK)"} starting from First Login Day (${firstDateStr})?`);
+        const ok = confirm(`Approve ${targetUser.name} for ${planInfo.label} starting from First Login Day (${firstDateStr})?`);
         if (!ok) return;
         targetUser.status = "Approved";
         targetUser.expiresAt = targetUser.firstLoginAt + days * 24 * 60 * 60 * 1000;
@@ -1957,7 +1969,7 @@
           Object.assign(state.user, targetUser);
           badge.textContent = "Approved"; badge.className = "font-semibold text-emerald-700";
         }
-        fb.textContent = `✓ Approved ${targetUser.name} (${days === 365 ? "12 Months / 250 TK" : "6 Months / 150 TK"} from ${firstDateStr})!`;
+        fb.textContent = `✓ Approved ${targetUser.name} (${planInfo.fullLabel} from ${firstDateStr})!`;
         fb.className = "text-emerald-700 font-semibold";
         syncTopBarAuth();
         renderAdminUsersTable();
@@ -1990,7 +2002,7 @@
       if (!tbody) return;
       tbody.innerHTML = (state.users || []).map(u => {
         const expText = u.expiresAt ? new Date(u.expiresAt).toLocaleDateString() : "—";
-        const planText = u.plan === "1y" ? "1 Year (250 TK)" : "6 Months (150 TK)";
+        const planText = getPlanInfo(u.plan).label;
         return `
           <tr class="border-b border-slate-100">
             <td class="py-2 pr-3 font-semibold">${escapeHtml(u.name)}</td>
