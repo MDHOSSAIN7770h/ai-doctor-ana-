@@ -196,7 +196,7 @@
       <button onclick="openComingSoonPage('Live Consultation', '📹'); closeLeftSlider();" class="slider-nav w-full text-left px-3 py-2.5 rounded-lg hover:bg-orange-50 font-medium text-slate-800 flex items-center gap-2 cursor-pointer">
         <span>📹</span><span>Live Consultation</span>
       </button>
-      <button onclick="openComingSoonPage('Read Books', '📖'); closeLeftSlider();" class="slider-nav w-full text-left px-3 py-2.5 rounded-lg hover:bg-orange-50 font-medium text-slate-800 flex items-center gap-2 cursor-pointer">
+      <button onclick="openReadBooksPage(); closeLeftSlider();" class="slider-nav w-full text-left px-3 py-2.5 rounded-lg hover:bg-orange-50 font-medium text-slate-800 flex items-center gap-2 cursor-pointer">
         <span>📖</span><span>Read Books</span>
       </button>
       <button onclick="openComingSoonPage('Listen Audio Books', '🎧'); closeLeftSlider();" class="slider-nav w-full text-left px-3 py-2.5 rounded-lg hover:bg-orange-50 font-medium text-slate-800 flex items-center gap-2 cursor-pointer">
@@ -787,6 +787,7 @@
                       <th class="py-2 pr-3">Access Count</th>
                       <th class="py-2 pr-3">Expiry</th>
                       <th class="py-2 pr-3">Status</th>
+                      <th class="py-2 pr-3">Book Access</th>
                       <th class="py-2">Admin Action</th>
                     </tr>
                   </thead>
@@ -851,6 +852,20 @@
                   ← Back to Home
                 </button>
               </div>
+            </div>
+          </div>
+
+          <!-- SCREEN: READ BOOKS (ADMIN BOOK PERMISSION LOCKED) -->
+          <div id="screen-books" class="screen-pane hidden space-y-4">
+            <div class="p-4 sm:p-5 rounded-xl bg-white border border-slate-200 shadow-sm space-y-4">
+              <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
+                <div>
+                  <h2 class="font-bold text-slate-900">📖 Natural Food &amp; Healing Books Library</h2>
+                  <p class="text-slate-500">Locked — Accessible only to users approved by Admin with Read Book permission</p>
+                </div>
+                <span id="booksAccessBadge" class="px-3 py-1 rounded-full bg-orange-50 text-orange-700 border border-orange-200 font-semibold">🔒 Checking Permission</span>
+              </div>
+              <div id="booksContainer" class="space-y-3"></div>
             </div>
           </div>
 
@@ -953,9 +968,9 @@
     const defaultProblemDB = (window.DISEASES_DB_100 && window.DISEASES_DB_100.length) ? window.DISEASES_DB_100 : [];
 
     const defaultState = {
-      user: { name: "Amina Rahman", email: "amina.rahman@example.com", mobile: "+8801712345678", plan: "6m", fee: "150 TK", status: "Pending Review", isAdmin: false, accessCount: 0, expiresAt: null },
+      user: { name: "Amina Rahman", email: "amina.rahman@example.com", mobile: "+8801712345678", plan: "6m", fee: "150 TK", status: "Pending Review", isAdmin: false, bookAccess: false, accessCount: 0, expiresAt: null },
       users: [
-        { name: "Amina Rahman", email: "amina.rahman@example.com", mobile: "+8801712345678", plan: "6m", fee: "150 TK", status: "Pending Review", accessCount: 0, expiresAt: null }
+        { name: "Amina Rahman", email: "amina.rahman@example.com", mobile: "+8801712345678", plan: "6m", fee: "150 TK", status: "Pending Review", bookAccess: false, accessCount: 0, expiresAt: null }
       ],
       textMode: "both",
       organFilter: "all",
@@ -1750,6 +1765,139 @@
       }
     }
 
+    const BOOKS_LIBRARY = [
+      {
+        title: "How Not to Die: Discover the Foods Scientifically Proven to Prevent and Reverse Disease",
+        writer: "Dr. Michael Greger",
+        focus: "Evidence-based whole-food plant nutrition ('Daily Dozen') to prevent and reverse chronic diseases like heart disease, diabetes, and hypertension.",
+        highlights: "Key Foods: Cruciferous vegetables, berries, beans, flaxseeds, turmeric, greens, and whole grains. Avoid ultra-processed foods."
+      },
+      {
+        title: "Foods That Heal: A Guide to Understanding and Using the Healing Powers of Natural Foods",
+        writer: "Bernard Jensen",
+        focus: "Explains how specific raw fruits, vegetables, herbs, and mineral-rich whole foods restore organ balance and natural vitality.",
+        highlights: "Key Foods: Carrots, celery, beets, cabbage, apples, figs, garlic, and chlorophyll-rich leafy greens."
+      },
+      {
+        title: "Food: What the Heck Should I Eat?",
+        writer: "Dr. Mark Hyman",
+        focus: "Cuts through nutrition confusion by separating real, anti-inflammatory whole foods from industrial sugars, refined flours, and seed oils.",
+        highlights: "Key Foods: Non-starchy vegetables, nuts, seeds, olive oil, wild fish, and pasture-raised whole foods."
+      },
+      {
+        title: "Food as Medicine Everyday: Reclaim Your Health with Whole Foods",
+        writer: "Dr. Julie Briley and Dr. Courtney Jackson",
+        focus: "Practical everyday meal planning using anti-inflammatory whole foods to calm digestion, balance blood sugar, and boost immunity.",
+        highlights: "Key Foods: Colorful produce, fermented probiotic foods, healthy fats, herbs, and clean hydration."
+      },
+      {
+        title: "Traditional Foods Are Your Best Medicine: Improving Health and Longevity With Native Nutrition",
+        writer: "Ronald F. Schmid, N.D.",
+        focus: "Draws on traditional, unrefined native diets to show how natural, minimally processed foods support lifelong strength and disease resistance.",
+        highlights: "Key Foods: Unrefined whole grains, natural broths, fermented foods, seasonal produce, and clean natural fats."
+      }
+    ];
+
+    function hasBookAccess() {
+      if (!state.user) return false;
+      if (state.user.isAdmin) return true;
+      if (!hasValidAccess()) return false;
+      const rec = (state.users || []).find(u => u.email && state.user.email && u.email.toLowerCase() === state.user.email.toLowerCase());
+      return Boolean(state.user.bookAccess || (rec && rec.bookAccess));
+    }
+
+    function openReadBooksPage() {
+      if (!hasValidAccess()) {
+        showLoginRequiredPopup("Please log in and get Admin approval (including Read Book permission) to access the Books Library.");
+        return;
+      }
+      switchTopMode("desktop");
+      document.querySelectorAll(".screen-pane").forEach(el => el.classList.add("hidden"));
+      document.getElementById("screen-books").classList.remove("hidden");
+      document.getElementById("userDropdownMenu").classList.add("hidden");
+      renderReadBooksScreen();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function renderReadBooksScreen() {
+      const badge = document.getElementById("booksAccessBadge");
+      const container = document.getElementById("booksContainer");
+      if (!container) return;
+
+      if (!hasBookAccess()) {
+        if (badge) {
+          badge.textContent = "🔒 Locked (Admin Book Permission Required)";
+          badge.className = "px-3 py-1 rounded-full bg-red-50 text-red-700 border border-red-200 font-semibold";
+        }
+        container.innerHTML = `
+          <div class="p-6 rounded-2xl bg-[#F8F7F4] border-2 border-orange-300 text-center space-y-3">
+            <div class="text-3xl">🔒</div>
+            <h3 class="font-bold text-slate-900">Read Books Access Locked</h3>
+            <p class="text-slate-600 max-w-xl mx-auto">
+              Only users approved by Admin with <strong>Read Book Permission</strong> can access these 5 natural healing books. Please contact Admin (<strong>${WHATSAPP_NUMBER}</strong>) or request Book Access from the Admin Panel.
+            </p>
+            <div class="flex flex-wrap justify-center gap-2 pt-2">
+              <button onclick="showScreen('login')" class="px-4 py-2 rounded-xl bg-orange-600 hover:bg-orange-700 text-white font-semibold cursor-pointer">
+                Go to Login / Admin Approval →
+              </button>
+              <button onclick="switchTopMode('diagram')" class="px-4 py-2 rounded-xl border border-slate-300 text-slate-700 font-semibold cursor-pointer">
+                ← Back to Home
+              </button>
+            </div>
+          </div>`;
+        return;
+      }
+
+      if (badge) {
+        badge.textContent = state.user.isAdmin ? "👑 Admin Unrestricted Access" : "✓ Approved for Read Books";
+        badge.className = "px-3 py-1 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 font-semibold";
+      }
+
+      container.innerHTML = BOOKS_LIBRARY.map((book, idx) => `
+        <div class="p-4 sm:p-5 rounded-xl bg-[#F8F7F4] border border-slate-200 space-y-2.5">
+          <div class="flex flex-wrap items-start justify-between gap-2">
+            <div class="space-y-1">
+              <div class="inline-block px-2.5 py-0.5 rounded-full bg-blue-50 text-[#1D4ED8] font-bold">Book ${idx + 1}</div>
+              <h3 class="font-bold text-slate-900">${escapeHtml(book.title)}</h3>
+              <div class="text-orange-700 font-semibold">Writer${book.writer.includes(" and ") ? "s" : ""}: ${escapeHtml(book.writer)}</div>
+            </div>
+            <button onclick="toggleBookDetails(${idx})" class="px-3.5 py-2 rounded-lg bg-[#1D4ED8] hover:bg-blue-800 text-white font-semibold cursor-pointer shrink-0">
+              📖 Read Guide
+            </button>
+          </div>
+          <div id="book-detail-${idx}" class="hidden pt-2 border-t border-slate-200 space-y-2 text-slate-700">
+            <p><strong>Core Teaching:</strong> ${escapeHtml(book.focus)}</p>
+            <p class="text-emerald-800 font-medium">${escapeHtml(book.highlights)}</p>
+            <button data-text="${escapeHtml(book.title + '. Written by ' + book.writer + '. ' + book.focus + ' ' + book.highlights)}"
+              data-lang="en-GB" onclick="speakFromEl(this)"
+              class="px-3 py-1.5 rounded-lg bg-blue-50 border border-blue-200 text-[#1D4ED8] font-semibold cursor-pointer">
+              🔊 Listen Summary (en-GB)
+            </button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function toggleBookDetails(idx) {
+      const el = document.getElementById(`book-detail-${idx}`);
+      if (el) el.classList.toggle("hidden");
+    }
+
+    function toggleBookAccess(targetEmail) {
+      if (!state.user.isAdmin) {
+        showLoginRequiredPopup("Only Admin can grant or revoke Read Book permission.");
+        return;
+      }
+      const target = (state.users || []).find(u => u.email === targetEmail);
+      if (!target) return;
+      target.bookAccess = !target.bookAccess;
+      if (state.user && state.user.email === targetEmail) {
+        state.user.bookAccess = target.bookAccess;
+      }
+      renderAdminUsersTable();
+      persistAndAutoSync(target.bookAccess ? "Granted Read Book Permission" : "Locked Read Book Permission");
+    }
+
     function openComingSoonPage(title, icon) {
       switchTopMode("desktop");
       document.querySelectorAll(".screen-pane").forEach(el => el.classList.add("hidden"));
@@ -2011,6 +2159,11 @@
             <td class="py-2 pr-3 font-mono font-bold">${u.accessCount || 0}</td>
             <td class="py-2 pr-3 font-mono">${expText}</td>
             <td class="py-2 pr-3 font-semibold">${escapeHtml(u.status)}</td>
+            <td class="py-2 pr-3">
+              <button onclick="toggleBookAccess('${escapeHtml(u.email)}')" class="px-2 py-1 rounded font-semibold cursor-pointer ${u.bookAccess ? "bg-emerald-50 text-emerald-700 border border-emerald-300" : "bg-slate-100 text-slate-600 border border-slate-300"}">
+                ${u.bookAccess ? "✓ Books Allowed" : "🔒 Books Locked"}
+              </button>
+            </td>
             <td class="py-2 flex flex-wrap gap-1">
               <button onclick="setAdminApproval('approved', '${escapeHtml(u.email)}')" class="px-2 py-1 rounded bg-emerald-600 text-white cursor-pointer">Approve</button>
               <button onclick="setAdminApproval('expired', '${escapeHtml(u.email)}')" class="px-2 py-1 rounded bg-amber-500 text-white cursor-pointer">Expire</button>
