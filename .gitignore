@@ -1,0 +1,4 @@
+__pycache__/
+*.pyc
+sms_confirmations.log
+.DS_Store

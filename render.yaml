@@ -1,0 +1,7 @@
+services:
+  - type: web
+    name: ai-doctor-ana
+    env: python
+    buildCommand: ""
+    startCommand: python server.py
+    autoDeploy: true
