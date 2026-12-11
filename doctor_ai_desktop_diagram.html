@@ -179,7 +179,7 @@
         <span>🔐</span><span>Login &amp; Admin Approval</span>
       </button>
       <button onclick="jumpToApp('storage'); closeLeftSlider();" class="slider-nav w-full text-left px-3 py-2.5 rounded-lg hover:bg-blue-50 font-medium text-slate-800 flex items-center gap-2 cursor-pointer">
-        <span>💾</span><span>External Device Storage</span>
+        <span>🔒</span><span>External Device Storage (Admin Only)</span>
       </button>
 
       <div class="px-2 pt-3 pb-1 text-slate-400 font-semibold uppercase tracking-wider">Upcoming Services</div>
@@ -980,7 +980,7 @@
     }
 
     async function saveToExternalDevice() {
-      if (!hasValidAccess()) { showLoginRequiredPopup(); jumpToApp("login"); return; }
+      if (!state.user || !state.user.isAdmin) { showLoginRequiredPopup("Admin Only: Only Admin can access External Device Storage."); jumpToApp("login"); return; }
       state.lastExternalSync = new Date().toLocaleTimeString();
       const payload = JSON.stringify(state, null, 2);
       if ("showSaveFilePicker" in window) {
@@ -1004,7 +1004,10 @@
       persistAndAutoSync(`Exported .json (${state.lastExternalSync})`);
     }
 
-    function triggerExternalLoad() { document.getElementById("externalFileLoader").click(); }
+    function triggerExternalLoad() {
+      if (!state.user || !state.user.isAdmin) { showLoginRequiredPopup("Admin Only: Only Admin can load External Device Storage."); jumpToApp("login"); return; }
+      document.getElementById("externalFileLoader").click();
+    }
 
     function loadFromExternalFileInput(event) {
       const file = event.target.files && event.target.files[0];
@@ -1497,12 +1500,12 @@
     }
 
     function showScreen(name, silent = false) {
-      if (name === "adminhub" && (!state.user || !state.user.isAdmin)) {
+      if ((name === "adminhub" || name === "storage") && (!state.user || !state.user.isAdmin)) {
         name = "login";
-        if (!silent) showLoginRequiredPopup("Admin Only: Please log in with Admin credentials (mrahaman27@gmail.com) to access Admin Disease Hub.");
+        if (!silent) showLoginRequiredPopup("Admin Only: Please log in with Admin credentials (mrahaman27@gmail.com) to access this section.");
         const afb = document.getElementById("adminAuthFeedback");
         if (afb) {
-          afb.textContent = "🔒 Admin Disease Hub is locked! Enter Admin Email (mrahaman27@gmail.com) & Password and click 'Admin Login'.";
+          afb.textContent = "🔒 Admin Only: Enter Admin Email (mrahaman27@gmail.com) & Password and click 'Admin Login'.";
           afb.className = "text-red-600 font-semibold";
         }
       } else if (PROTECTED_SCREENS.includes(name) && !hasValidAccess()) {
