@@ -47,6 +47,13 @@
     .ambulance-signal {
       animation: ambulancePulse 0.9s infinite ease-in-out;
     }
+    @keyframes blinkSubText {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.35; transform: scale(0.98); }
+    }
+    .blink-sub-text {
+      animation: blinkSubText 1s infinite ease-in-out;
+    }
   </style>
 </head>
 <body class="min-h-screen antialiased m-0 p-0" style="background-color:#F8F7F4; color:#1E293B;">
@@ -208,6 +215,14 @@
   <!-- MAIN OFF-WHITE CONTENT CONTAINER                                      -->
   <!-- ===================================================================== -->
   <main class="max-w-7xl mx-auto p-3 sm:p-6 space-y-4 sm:space-y-5 min-w-0">
+
+    <!-- BLINKING "GET SUBSCRIPTION NOW" BANNER IN OFF-WHITE BODY AREA -->
+    <div id="homeSubBlinkBanner" class="flex justify-center">
+      <button onclick="jumpToApp('login')"
+        class="w-full py-3 px-5 rounded-2xl bg-[#1D4ED8] hover:bg-blue-800 text-white font-extrabold text-center shadow-md border-2 border-blue-300 cursor-pointer">
+        <span class="blink-sub-text inline-block tracking-wide">✨ GET SUBSCRIPTION NOW ✨ (6 Months 150 TK / 1 Year 250 TK)</span>
+      </button>
+    </div>
 
     <!-- =================================================================== -->
     <!-- HOME PAGE HERO CARD: AI DOCTOR ANA                                  -->
@@ -1556,6 +1571,8 @@
       const isDiagram = mode === "diagram";
       state.lastMode = mode;
       try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch {}
+      const subBanner = document.getElementById("homeSubBlinkBanner");
+      if (subBanner) subBanner.classList.toggle("hidden", !isDiagram);
       document.getElementById("homeHeroSection").classList.toggle("hidden", !isDiagram);
       document.getElementById("viewDiagram").classList.toggle("hidden", !isDiagram);
       document.getElementById("viewDesktop").classList.toggle("hidden", isDiagram);
