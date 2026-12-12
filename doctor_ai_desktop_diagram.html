@@ -277,6 +277,7 @@
             </button>
           </div>
           <div id="installHint" class="hidden text-xs p-2.5 rounded-lg bg-blue-50 border border-blue-200 text-slate-700"></div>
+          <div id="homeAudioStatus" class="hidden text-xs p-2.5 rounded-lg bg-emerald-50 border border-emerald-200 text-emerald-800 font-semibold"></div>
         </div>
       </div>
 
@@ -313,6 +314,51 @@
               <div class="text-white/95 font-semibold">
                 রেফারেন্স: সূরা: আল-ইসরা (সূরা বনি ইসরাঈল), সূরা নং ১৭ • আয়াত নং: ৮২
               </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- HOW TO USE IT -> FIND YOUR DISEASES -> GET SOLUTION FROM FOOD -->
+      <div class="mt-5 p-5 sm:p-6 rounded-2xl bg-[#F8F7F4] border-2 border-[#1D4ED8]/20 shadow-sm space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 pb-3">
+          <div>
+            <h2 class="font-bold text-[#1D4ED8]">❓ HOW TO USE IT → FIND YOUR DISEASES → THEN GET SOLUTION OF THE DISEASES FROM FOOD</h2>
+            <p class="text-slate-600">কিভাবে ব্যবহার করবেন → আপনার রোগ খুঁজুন → খাবারের মাধ্যমে রোগের সমাধান পান</p>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button onclick="speakText('How to use AI Doctor Ana: Step 1, Log in and get Admin approval. Step 2, Find your diseases using Ask AI Doctor Ana by typing, speaking, or uploading a report. Step 3, Get exact natural food solutions, preparation rules, and references.', 'en-GB')"
+              class="px-3 py-1.5 rounded-lg bg-blue-50 border border-blue-200 text-[#1D4ED8] font-semibold cursor-pointer">
+              🔊 Hear Guide (en-GB)
+            </button>
+            <button data-text="এআই ডক্টর আনা ব্যবহারের নিয়ম: ধাপ ১, লগইন করে অ্যাডমিনের অনুমোদন নিন। ধাপ ২, আস্ক এআই ডক্টর আনা বাটনে গিয়ে বাংলা বা ইংরেজিতে লিখে, কথা বলে বা রিপোর্ট আপলোড করে আপনার রোগ খুঁজুন। ধাপ ৩, আমাদের ডেটাবেস থেকে রোগের সঠিক প্রাকৃতিক খাবার ও খাওয়ার নিয়ম জেনে নিন।"
+              data-lang="bn-BD" onclick="speakFromEl(this)"
+              class="px-3 py-1.5 rounded-lg bg-emerald-50 border border-emerald-200 text-emerald-700 font-semibold cursor-pointer">
+              🔊 শুনুন (বাংলা)
+            </button>
+          </div>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+          <div class="p-4 rounded-xl bg-white border border-slate-200 space-y-1.5">
+            <div class="inline-block px-2.5 py-0.5 rounded-full bg-orange-100 text-orange-700 font-bold">1. HOW TO USE IT</div>
+            <h3 class="font-bold text-slate-900">Log In &amp; Open Doctor AI</h3>
+            <p class="text-slate-600">Click <strong>Log In</strong>, choose a plan (1 Month BDT 25/, 6 Months 150 TK, or 1 Year 250 TK), and get Admin approval. Then click <strong>Ask AI Doctor Ana</strong>.</p>
+            <p class="text-emerald-800 font-medium">লগইন করে অ্যাডমিন অনুমোদন নিন এবং <strong>Ask AI Doctor Ana</strong> বাটনে ক্লিক করুন।</p>
+          </div>
+          <div class="p-4 rounded-xl bg-white border border-slate-200 space-y-1.5">
+            <div class="inline-block px-2.5 py-0.5 rounded-full bg-blue-100 text-[#1D4ED8] font-bold">2. FIND YOUR DISEASES</div>
+            <h3 class="font-bold text-slate-900">Select Department or Enter Problem</h3>
+            <p class="text-slate-600">Select your Department, type or speak your symptoms (Bangla or English), or upload your medical report/photo to identify your exact disease.</p>
+            <p class="text-emerald-800 font-medium">বিভাগ নির্বাচন করুন, বাংলা বা ইংরেজিতে সমস্যা লিখুন বা ভয়েস দিন, অথবা রিপোর্ট আপলোড করে রোগ চিহ্নিত করুন।</p>
+          </div>
+          <div class="p-4 rounded-xl bg-white border border-slate-200 space-y-1.5">
+            <div class="inline-block px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-700 font-bold">3. GET SOLUTION FROM FOOD</div>
+            <h3 class="font-bold text-slate-900">Natural Food &amp; Intake Rules</h3>
+            <p class="text-slate-600">Doctor AI searches the verified 100+ Disease &amp; Food Database (Triple-Checked), showing exact natural foods, preparation steps, intake timing, and references.</p>
+            <p class="text-emerald-800 font-medium">ডেটাবেস থেকে সঠিক প্রাকৃতিক খাবার, প্রস্তুত প্রণালী, সেবনবিধি ও রেফারেন্স দেখুন, শুনুন বা ডাউনলোড করুন।</p>
+          </div>
+        </div>
+      </div>
               <button data-text="ওয়া নুনাযযিলু মিনাল কুরআনি মা হুয়া শিফাউওঁ ওয়া রাহমাতুল লিল মুমিনীন, ওয়া লা ইয়াযীদুয যালিমীনা ইল্লা খাসারা। বাংলা অনুবাদ: আর আমি কুরআন থেকে এমন কিছু নাযিল করি, যা মুমিনদের জন্য শিফা ও রহমত স্বরূপ; কিন্তু তা যালিমদের ক্ষতি ছাড়া আর কিছুই বৃদ্ধি করে না। সূরা আল-ইসরা, আয়াত ৮২।"
                 data-lang="bn-BD" onclick="speakFromEl(this)"
                 class="px-3.5 py-1.5 rounded-lg bg-white text-[#C2410C] hover:bg-orange-50 font-bold cursor-pointer shadow-sm">
@@ -2497,33 +2543,79 @@
       return chunks.length ? chunks : [String(text).slice(0, maxLen)];
     }
 
-    async function playBanglaTtsAudio(text, statusEl) {
+    function setAudioStatus(msg) {
+      const s1 = document.getElementById("audioNowPlaying");
+      const s2 = document.getElementById("homeAudioStatus");
+      if (s1) s1.textContent = msg;
+      if (s2) {
+        s2.textContent = msg;
+        s2.classList.remove("hidden");
+      }
+    }
+
+    function playSingleAudioUrl(url) {
+      return new Promise((resolve) => {
+        const audio = new Audio(url);
+        currentAudioPlayer = audio;
+        let settled = false;
+        const done = (ok) => {
+          if (settled) return;
+          settled = true;
+          resolve(ok);
+        };
+        audio.onended = () => done(true);
+        audio.onerror = () => done(false);
+        audio.play().catch(() => done(false));
+      });
+    }
+
+    function speakNativeFallback(text, lang) {
+      return new Promise((resolve) => {
+        if (!("speechSynthesis" in window)) { resolve(false); return; }
+        const utter = new SpeechSynthesisUtterance(text);
+        utter.lang = lang || "bn-BD";
+        const voices = window.speechSynthesis.getVoices();
+        const bn = voices.find(v => v.lang.toLowerCase().startsWith("bn") || /bengali|bangla/i.test(v.name));
+        if (bn) utter.voice = bn;
+        utter.onend = () => resolve(true);
+        utter.onerror = () => resolve(false);
+        window.speechSynthesis.speak(utter);
+      });
+    }
+
+    async function playBanglaTtsAudio(text) {
       const runId = ++audioPlayRunId;
       const chunks = splitTtsChunks(text, 170);
-      statusEl.textContent = "Playing Bangla Audio (bn-BD)...";
+      const isLocal = (location.hostname === "localhost" || location.hostname === "127.0.0.1");
+      setAudioStatus("🔊 Playing Bangla Audio (bn-BD)...");
+      let anyPlayed = false;
+
       for (const chunk of chunks) {
         if (runId !== audioPlayRunId) return;
-        await new Promise((resolve) => {
-          const audio = new Audio(`./api/tts?lang=bn&q=${encodeURIComponent(chunk)}`);
-          currentAudioPlayer = audio;
-          audio.onended = () => resolve();
-          audio.onerror = () => {
-            statusEl.textContent = "Bangla audio fallback error — check network.";
-            resolve();
-          };
-          audio.play().catch((err) => {
-            statusEl.textContent = `Audio blocked: ${err.message || "click again"}`;
-            resolve();
-          });
-        });
+        const q = encodeURIComponent(chunk);
+        const urls = [];
+        if (isLocal) urls.push(`./api/tts?lang=bn&q=${q}`);
+        urls.push(`https://translate.google.com/translate_tts?ie=UTF-8&client=tw-ob&tl=bn&q=${q}`);
+        urls.push(`https://translate.googleapis.com/translate_tts?ie=UTF-8&client=gtx&tl=bn&q=${q}`);
+
+        let chunkOk = false;
+        for (const u of urls) {
+          if (runId !== audioPlayRunId) return;
+          chunkOk = await playSingleAudioUrl(u);
+          if (chunkOk) { anyPlayed = true; break; }
+        }
+        if (!chunkOk && runId === audioPlayRunId) {
+          const synthOk = await speakNativeFallback(chunk, "bn-BD");
+          if (synthOk) anyPlayed = true;
+        }
       }
+
       if (runId === audioPlayRunId) {
-        statusEl.textContent = "Finished Bangla playback.";
+        setAudioStatus(anyPlayed ? "✓ Finished Bangla playback." : "⚠ Bangla audio unavailable on this browser/network.");
       }
     }
 
     function speakText(text, lang) {
-      const statusEl = document.getElementById("audioNowPlaying");
       audioPlayRunId++;
       if (currentAudioPlayer) {
         try { currentAudioPlayer.pause(); currentAudioPlayer.src = ""; } catch {}
@@ -2538,22 +2630,23 @@
           const utter = new SpeechSynthesisUtterance(text);
           utter.lang = lang;
           utter.voice = bn;
-          statusEl.textContent = "Playing Bangla Audio...";
-          utter.onend = () => { statusEl.textContent = "Finished playback."; };
+          setAudioStatus("🔊 Playing Bangla Audio...");
+          utter.onend = () => { setAudioStatus("✓ Finished Bangla playback."); };
+          utter.onerror = () => { playBanglaTtsAudio(text); };
           window.speechSynthesis.speak(utter);
         } else {
-          playBanglaTtsAudio(text, statusEl);
+          playBanglaTtsAudio(text);
         }
         return;
       }
 
-      if (!("speechSynthesis" in window)) { statusEl.textContent = "Speech Synthesis not supported."; return; }
+      if (!("speechSynthesis" in window)) { setAudioStatus("Speech Synthesis not supported."); return; }
       const utter = new SpeechSynthesisUtterance(text);
       utter.lang = lang || "en-GB";
       const gb = voices.find(v => v.lang === "en-GB" || v.lang.startsWith("en-GB"));
       if (gb) utter.voice = gb;
-      statusEl.textContent = "Playing British English (en-GB)...";
-      utter.onend = () => { statusEl.textContent = "Finished playback."; };
+      setAudioStatus("🔊 Playing British English (en-GB)...");
+      utter.onend = () => { setAudioStatus("✓ Finished playback."); };
       window.speechSynthesis.speak(utter);
     }
 
